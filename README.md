@@ -1,7 +1,7 @@
 # UFO Sightings
 
 This is the video for our presentation:
-{{< video UFO.mp4 >}}
+{{< video https://youtu.be/ZCX0VhpBjQ0 >}}
 
 *Group 5: UFO Sightings in the United States: Exploring Geographic and Temporal Patterns*
 Khue Le and Tala Khodre
