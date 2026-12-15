@@ -181,6 +181,43 @@ ggplot(shape_duration,
   theme_minimal()
 
 ```
+```{r}
+library(lubridate)
+library(gganimate)
+
+# state outlines (plain data file in the data folder)
+us_states <- read_csv("../data/us_states.csv", show_col_types = FALSE)
+
+# US sightings from 1990 on, lower 48 states only
+ufo_points <- ufo_sightings %>%
+  filter(country == "us", !is.na(state)) %>%
+  mutate(year = year(mdy_hm(date_time))) %>%
+  filter(year >= 1990,
+         between(longitude, -125, -66),
+         between(latitude, 24, 50))
+
+ufo_anim <- ggplot() +
+  geom_polygon(data = us_states, aes(x = long, y = lat, group = group),
+               fill = "gray92", color = "gray60", linewidth = 0.3) +
+  geom_point(data = ufo_points, aes(x = longitude, y = latitude),
+             color = "#E4572E", size = 0.7, alpha = 0.4) +
+  coord_quickmap() +
+  labs(
+    title = "UFO sightings in {current_frame}",
+    subtitle = "Each dot is one reported sighting",
+    caption = "Data: NUFORC via TidyTuesday"
+  ) +
+  theme_void() +
+  theme(plot.title = element_text(size = 18, face = "bold"),
+        plot.background = element_rect(fill = "white", color = NA)) +
+  transition_manual(year)
+
+animate(ufo_anim, fps = 4, width = 800, height = 500)
+anim_save("ufo_map.gif", animation = last_animation())
+```
+
+
+
 # Interpretation
 
 
