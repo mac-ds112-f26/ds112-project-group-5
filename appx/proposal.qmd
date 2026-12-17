@@ -14,7 +14,7 @@ This project aims to understand how UFO sightings are related
 to other variables, such as geographic location, regional
 demographics, witness age, and political beliefs.
 
-## Possible Research Questions
+
 
 ### Possible Research Questions:
 - Is there a political/religious belief that witnesses of UFO tend to share, and if so, what is it?
