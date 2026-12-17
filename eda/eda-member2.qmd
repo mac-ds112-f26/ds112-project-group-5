@@ -1,5 +1,203 @@
 ---
-title: "Member 2 First Name & Last Name Initial"
+title: "T.K."
 ---
 
-Your exploratory data analysis of the team datasets go here.
+
+
+```{r}
+#First, uploading the data and taking a look at it.
+ufo_sightings <- readr::read_csv("https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2019/2019-06-25/ufo_sightings.csv")
+
+head(ufo_sightings)
+```
+
+Then, I will do some analysis similar to TidyTuesday to understand the data a little more. 
+
+```{r}
+#Then, uploading the necessary packages
+library(tidyverse)
+library(lubridate)
+
+#I had to change the format of some of the variables in the data set so we can analyze them. Below, I changed the variables so they are read as dates and not as text.
+ufo <- ufo_sightings |>
+  mutate(
+    date_time       = mdy_hm(date_time),
+    date_documented = mdy(date_documented),
+    year            = year(date_time),
+    month           = month(date_time, label = TRUE),
+    hour            = hour(date_time),
+    report_lag_days = as.numeric(date_documented - as_date(date_time))
+  )
+
+```
+
+
+```{r}
+# To study the shape of the UFO
+ufo |>
+  count(ufo_shape) |>
+  filter(!is.na(ufo_shape)) |>
+  ggplot(aes(n, fct_reorder(ufo_shape, n))) +
+  geom_col() +
+  labs(x = "Sightings", y = NULL, title = "Reported UFO shapes")
+```
+> It's interesting to see that the most common shape is light, which technically is not a shape yet is the most popular. This is consistent with the idea that it might be an alien presence and it's got light. It's intersrting to see that there's a 'ciagr' shape UFO and it's been repostd quite a but too. 
+
+```{r}
+# To study when the uFOs happen most often:
+
+# Over the years
+ufo |>
+  filter(year >= 1990) |>
+  count(year) |>
+  ggplot(aes(year, n)) +
+  geom_line() +
+  labs(title = "Sightings per year", y = "Sightings")
+
+# By month and hour
+ufo |> filter(!is.na(month)) |> count(month) |>
+  ggplot(aes(month, n)) + geom_col()
+
+ufo |> filter(!is.na(hour)) |> count(hour) |>
+  ggplot(aes(hour, n)) + geom_col()
+```
+> Up untill the year 2013 there was an overall uoward trending pattern where UFO sightings has increased. The peak as it looks like in this graph was 2013. Between 2013 and 2015, we notice a sharp decrease in UFO sightings. When it comes to sightings according to the months, we see an overall higher UFO sightings rate in summer compared to winter and this might be due the fact that more people would go outside when it's good and warm weather as opposed to cold. Quite intuitively, we see that UFO sightings are more common at night. This is also consistent with the fact that the most popular shape reported for UFO sightings is also light and it makes sense that we see the light much brighter during the night, which is when the UFO sightings are by far the most frequent.
+
+```{r}
+# To study the length of the encounter with the UFO
+ufo |>
+  filter(encounter_length > 0) |>
+  ggplot(aes(encounter_length)) +
+  geom_histogram(bins = 50) +
+  scale_x_log10(labels = scales::comma) +
+  labs(x = "Encounter length (seconds, log scale)")
+```
+> The scale is in log because seconds is too small and hard to visualize with this many observations. 
+
+
+```{r}
+#When do the sightings happen, and what is the usual report time gap? Specifically in the united States because this is our area of focus.
+ufo <- ufo |>
+filter(country == "us")
+
+ufo |>
+  filter(report_lag_days >= 0) |>
+  ggplot(aes(report_lag_days)) +
+  geom_histogram(bins = 50) +
+  scale_x_log10(labels = scales::comma)
+```
+```{r}
+#Mapping out UFO sightings in the US
+ufo |>
+  filter(country == "us", !is.na(latitude), longitude > -130, longitude < -65, latitude > 24, latitude < 50) |>
+  ggplot(aes(longitude, latitude)) +
+  geom_point(alpha = 0.05, size = 0.3) +
+  coord_quickmap() +
+  labs(title = "US sightings")
+```
+
+```{r}
+#To answer our research question and understand whether there is a relationship between UFO Sightings and political affiliation, i had to use a new data set from GitHub. Below is the code chunk to read it and take a look at it. 
+elections <- readr::read_csv(
+  "https://github.com/pmheideman/us-county-election-results/releases/download/v1.0.0/us_county_results_summary.csv",
+  col_types = readr::cols(.default = "c"))
+
+head(elections)
+``` 
+ 
+```{r}
+library(sf)
+library(tigris)
+
+options(tigris_use_cache = TRUE)
+
+# to prep the data
+elections_2010 <- elections |>
+  filter(tolower(office) == "house", year == "2010") |>
+  mutate(
+    county_fips = str_pad(county_fips, 5, pad = "0"),
+    dem_two_party_share = as.numeric(dem_two_party_share)
+  ) |>
+# keep one row per county (averages if a county appears more than once)
+  group_by(county_fips) |>
+  summarise(dem_two_party_share = mean(dem_two_party_share, na.rm = TRUE),
+            .groups = "drop")
+
+# County shapes (lower 48), in lat/long
+counties_sf <- counties(cb = TRUE, resolution = "20m", class = "sf") |>
+  filter(!STATEFP %in% c("02", "15", "72", "78", "60", "66", "69")) |>
+  st_transform(4326) |>
+  transmute(county_fips = GEOID)
+
+# Join: sf object on the LEFT so it stays a map
+election_map <- counties_sf |>
+  left_join(elections_2010, by = "county_fips")
+```
+
+```{r}
+#The code below is how I obtained the map of political voting by county and UFO sightings. 
+
+ggplot() +
+  geom_sf(
+    data = election_map,
+    aes(fill = dem_two_party_share),
+    color = "white",
+    linewidth = 0.03) +
+  geom_point(
+    data = ufo,
+    aes(x = longitude, y = latitude),
+    size = 0.12,
+    color = "black") +
+  #I wanted to add the colours and make them an easier indicator of political affiliation so naturally it was a variation of red and blue
+  scale_fill_gradient2(
+    low = "#B2182B",
+    mid = "#F7F7F7",
+    high = "#2166AC",
+    midpoint = 0.5,
+    limits = c(0, 1),
+    labels = scales::label_percent(),
+    name = "Democratic\nVote Share",
+    na.value = "grey90"
+  ) +
+  coord_sf(
+    xlim = c(-130, -65),
+    ylim = c(24, 50),
+    expand = FALSE
+  ) +
+  labs(
+    title = "UFO Sightings and 2010 Voting Patterns",
+    subtitle = "County-level US House election results",
+    caption = "Red = higher Republican vote share | Blue = higher Democratic vote share"
+  ) +
+  theme_void() +
+  theme(
+    plot.title = element_text(face = "bold", size = 16),
+    plot.subtitle = element_text(size = 11),
+    legend.position = "right"
+  )
+```
+
+
+```{r}
+# Get the 2010 military bases
+download.file("https://www2.census.gov/geo/tiger/TIGER2010/MIL/tl_2010_us_mil.zip",
+              "mil.zip", mode = "wb")
+unzip("mil.zip")
+bases <- st_read("tl_2010_us_mil.shp")
+
+# Turn each base area into one point
+sf_use_s2(FALSE)
+xy <- st_coordinates(st_centroid(st_geometry(bases)))
+bases <- data.frame(longitude = xy[, 1], latitude = xy[, 2])
+
+# Map it into the UFO data set
+ggplot() +
+  borders("state") +
+  geom_point(data = ufo, aes(longitude, latitude), color = "red", size = 0.3) +
+  geom_point(data = bases, aes(longitude, latitude), color = "black") +
+  coord_quickmap(xlim = c(-125, -66), ylim = c(24, 50)) +
+  labs(title = "UFO sightings (red) and military bases in 2010 (blue)") +
+  theme_void()
+```
+
+

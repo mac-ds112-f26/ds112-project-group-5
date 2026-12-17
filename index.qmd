@@ -1,10 +1,371 @@
 ---
 title: "Report"
+execute:
+  echo: false
+  warning: false
+  message: false
+  error: false
+fig-align: center
 ---
 
-Your report goes here.
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+**Video**
+
+{{< video https://youtu.be/ZCX0VhpBjQ0 >}}
+:::
+
+::: {.column width="50%"}
+
+**Presentation**
+
+<iframe src="https://docs.google.com/presentation/d/e/2PACX-1vT1M-Dah1y_RqN83ZPF2GGWwKyE65FRhFR4JGjix6A3lfTdQ6CpMXi8fGSMWHXN9HWHBky0gF3KZ6AJ/pubembed?start=false&loop=false&delayms=3000" frameborder="0" width="100%" height="250" allowfullscreen="true"></iframe>
+:::
+
+::::
+
+
+## At a glance
+
+Why do some places and times appear to produce more UFO reports than others? Our project explores the geography and timing of **reported** unidentified flying object (UFO) sightings in the United States, alongside witnesses’ descriptions of what they saw. We also begin examining how sighting locations overlap with broader political patterns and military facilities. These exploratory comparisons suggest questions for further study; they do **not** establish causes.
+
+Our central question is: **How do reported UFO sightings relate to location, regional characteristics, and the presence of military facilities?**
+
+## Research Questions
+
+Our broad research question is: **How do reported UFO sightings relate to where people live, when observations occur, and characteristics of the reports?** In particular, we investigate:
+
+1. What's a typical UFO encounter; which shapes are most often reported, and how long do reported encounters typically last?
+2. Do reported sightings vary by month and by year?
+3. Where are reports concentrated geographically across the United States?
+4. How do UFO sightings relate to political affiliation by county and military bases?
+
+## Data and approach
+
+Our primary dataset is the [TidyTuesday UFO sightings dataset](https://github.com/rfordatascience/tidytuesday/tree/master/data/2019/2019-06-25), based on information from the [National UFO Reporting Center (NUFORC)](https://nuforc.org/). It contains more than 80,000 self-reported sightings worldwide, with fields describing dates and times, location, reported shape, duration, and sometimes coordinates and written descriptions. For geographic comparisons, we focus on reports located in the United States.
+
+We used exploratory data analysis in R to create frequency charts, a duration distribution, and maps. Our group presentation also includes spatial overlays involving political voting patterns and military bases. The accompanying slides do not identify the precise source, year, and geographic unit of each overlay dataset; those details should be documented before drawing stronger conclusions from these maps.
+
+The figures below are reproduced from our **December 2, 2026 group presentation**. Numbers discussed in the text are approximate where read from the slides; exact figures should be checked against the original R output before submission.
+
+## 1. What's a typical UFO encounter? 
+
 
 ```{r}
-# a test code chunk
+#| echo: False
+
+library(readr)
+library(dplyr)
+library(ggplot2)
+
+ufo_sightings <- read_csv(
+  "https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2019/2019-06-25/ufo_sightings.csv")
+
+ufo_sightings %>%
+  filter(!is.na(ufo_shape)) %>%
+  count(ufo_shape, sort = TRUE) %>%
+  head(10) %>%
+  ggplot(aes(x = reorder(ufo_shape, n), y = n)) +
+  geom_col(fill = "steelblue") +
+  coord_flip() +
+  labs(
+    title = "10 Most Commonly Reported UFO Shapes",
+    x = "UFO Shape",
+    y = "Number of Reports"
+  )
 ```
+
+
+*Figure 1.1 The ten most frequently reported UFO shape categories (presentation slide 4).*
+
+**“Light” is the most common description**, appearing in roughly 16,500 reports in the group's chart. Triangle and circle follow at lower frequencies. An important implication is that many sightings are described as points or sources of light, not necessarily as objects with clearly distinguishable physical shapes. That may reflect viewing distance, nighttime visibility, or the ambiguity of the experience, though the chart alone cannot tell us which explanation is correct.
+
+```{r}
+#| echo: False
+
+us_ufo <- ufo_sightings %>%
+  filter(country == "us", !is.na(state))
+
+us_ufo |>
+  filter(
+    !is.na(encounter_length),
+    encounter_length > 0,
+    encounter_length <= 600
+  ) |>
+  ggplot(aes(x = encounter_length)) +
+  geom_histogram(
+    bins = 30,
+    fill = "steelblue",
+    color = "white"
+  ) +
+  labs(
+    title = "Duration of Reported UFO Encounters",
+    x = "Duration (seconds)",
+    y = "Number of Reports"
+  )
+```
+
+*Figure 1.2 Distribution of reported encounter duration up to 600 seconds (presentation slide 5).*
+
+Within the **0–600 second range shown**, reported encounters cluster at shorter duration. Noticeable spikes appear at approximately 60, 120, 300, and 600 seconds. These round-number peaks suggest that some witnesses may **estimate** elapsed time rather than measure it precisely. Because longer reports are outside the displayed range, the chart should not be interpreted as the full duration distribution.
+
+### Does typical duration differ by reported shape?
+
+A separate individual EDA compared median durations for the ten frequently reported shape categories. For most of these categories, the median was **about three minutes**. The median was approximately **four minutes for disk-shaped reports** and **two minutes for fireball reports**. Although “light” was the most common category, it did not have the longest typical encounter.
+
+Medians are useful here because some reported durations are extremely large. These comparisons are descriptive: they do not demonstrate that the reported shape causes an encounter to last longer.
+
+## 2. When are sightings reported?
+
+### Differences across the calendar year
+
+```{r}
+#| echo: False
+
+#First, uploading the data and taking a look at it.
+ufo_sightings <- readr::read_csv("https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2019/2019-06-25/ufo_sightings.csv")
+
+#Then, uploading the necessary packages
+library(tidyverse)
+library(lubridate)
+
+#I had to change the format of some of the variables in the data set so we can analyze them. Below, I changed the variables so they are read as dates and not as text.
+ufo <- ufo_sightings |>
+  mutate(
+    date_time       = mdy_hm(date_time),
+    date_documented = mdy(date_documented),
+    year            = year(date_time),
+    month           = month(date_time, label = TRUE),
+    hour            = hour(date_time),
+    report_lag_days = as.numeric(date_documented - as_date(date_time))
+  )
+# By month 
+ufo |> filter(!is.na(month)) |> count(month) |>
+  ggplot(aes(month, n)) + geom_col(fill = "steelblue")
+```
+
+
+*Figure 2.1 Reports by month (presentation slide 6).*
+
+The monthly chart shows **higher reporting in summer**, with a visible peak around **July**, and generally lower totals during winter. More people spending evenings outdoors, seasonal viewing conditions, and holiday activities are potential explanations, but we cannot test those explanations using monthly counts alone. These counts also do not account for differences in reporting activity between years.
+
+### Differences across the day
+
+
+```{r}
+#| echo: false
+
+ufo |> filter(!is.na(hour)) |> count(hour) |>
+  ggplot(aes(hour, n)) + geom_col(fill = "steelblue")
+```
+
+*Figure 2.2. Reports by hour of day (presentation slide 7).*
+
+Reports rise sharply in the evening and peak around **9–10 p.m.** in the presentation chart. This pattern fits the prominence of “light” as a description: bright or unusual lights may be easier to notice against a dark sky. However, the dataset does not directly measure viewing opportunities, cloud cover, or how many people were outdoors at different hours, so this remains a plausible interpretation rather than a demonstrated cause.
+
+## 3. Where are sightings reported?
+
+```{r}
+#| echo: false
+
+us_ufo %>%
+  count(state, sort = TRUE) %>%
+  head(10) %>%
+  ggplot(aes(x = reorder(state, n), y = n)) +
+  geom_col(fill = "steelblue") +
+  coord_flip() +
+  labs(
+    title = "Top 10 States with UFO Reports",
+    x = "State",
+    y = "Number of Reports"
+  )
+```
+*Figure 3.1 States with the largest numbers of reports (presentation slide 8).*
+
+```{r}
+#Mapping out UFO sightings in the US
+ufo |>
+  filter(country == "us", !is.na(latitude), longitude > -130, longitude < -65, latitude > 24, latitude < 50) |>
+  ggplot(aes(longitude, latitude)) +
+  geom_point(alpha = 0.05, size = 0.3) +
+  coord_quickmap() +
+  labs(title = "US sightings") +
+  theme_void()
+```
+
+
+*Figure 3.2 Locations of reported sightings across the United States (presentation slide 8).*
+
+The point map shows reports spread across much of the United States, including numerous concentrations around metropolitan regions. In the state-level ranking, **California has the largest count**, with other states such as Washington and Florida also prominent.
+
+These are **raw reporting counts, not rates per resident**. A state with more people has more potential observers, and highly populated areas may also have more opportunities for reports to be filed. A stronger follow-up would compare sightings per 100,000 residents using a clearly dated Census population dataset and consistent observation periods.
+
+```{r}
+#| echo: false 
+ufo |>
+  filter(year >= 1990) |>
+  count(year) |>
+  ggplot(aes(year, n)) +
+  geom_line() +
+  labs(title = "Sightings per year", y = "Sightings") +
+  theme_minimal()
+
+```
+
+*Figure 4.2. Reports over the years.*
+
+The group's annual chart shows an overall rise in reporting through the 1990s and 2000s, reaching a prominent peak around **2013**. A steep decline appears near the final years shown. **This should not automatically be treated as a real decline in sightings:** the dataset's reporting coverage and completeness near its end must be checked before interpreting the drop. Changes in media attention, access to reporting websites, and public interest are other possible influences on submitted reports.
+
+
+## 4. How do UFO sightings relate to political affiliation by county and military bases?
+
+
+### Political patterns
+
+```{r}
+#| echo: false
+
+elections <- readr::read_csv(
+  "https://github.com/pmheideman/us-county-election-results/releases/download/v1.0.0/us_county_results_summary.csv",
+  col_types = readr::cols(.default = "c"))
+
+library(sf)
+library(tigris)
+
+options(tigris_use_cache = TRUE)
+
+# to prep the data
+elections_2010 <- elections |>
+  filter(tolower(office) == "house", year == "2010") |>
+  mutate(
+    county_fips = str_pad(county_fips, 5, pad = "0"),
+    dem_two_party_share = as.numeric(dem_two_party_share)
+  ) |>
+# keep one row per county (averages if a county appears more than once)
+  group_by(county_fips) |>
+  summarise(dem_two_party_share = mean(dem_two_party_share, na.rm = TRUE),
+            .groups = "drop")
+
+# County shapes (lower 48), in lat/long
+counties_sf <- counties(cb = TRUE, resolution = "20m", class = "sf") |>
+  filter(!STATEFP %in% c("02", "15", "72", "78", "60", "66", "69")) |>
+  st_transform(4326) |>
+  transmute(county_fips = GEOID)
+
+# Join: sf object on the LEFT so it stays a map
+election_map <- counties_sf |>
+  left_join(elections_2010, by = "county_fips")
+#The code below is how I obtained the map of political voting by county and UFO sightings. 
+
+ggplot() +
+  geom_sf(
+    data = election_map,
+    aes(fill = dem_two_party_share),
+    color = "white",
+    linewidth = 0.03) +
+  geom_point(
+    data = us_ufo,
+    aes(x = longitude, y = latitude),
+    size = 0.12,
+    color = "black") +
+  #I wanted to add the colours and make them an easier indicator of political affiliation so naturally it was a variation of red and blue
+  scale_fill_gradient2(
+    low = "#B2182B",
+    mid = "#F7F7F7",
+    high = "#2166AC",
+    midpoint = 0.5,
+    limits = c(0, 1),
+    labels = scales::label_percent(),
+    name = "Democratic\nVote Share",
+    na.value = "grey90"
+  ) +
+  coord_sf(
+    xlim = c(-130, -65),
+    ylim = c(24, 50),
+    expand = FALSE
+  ) +
+  labs(
+    title = "UFO Sightings and 2010 Voting Patterns",
+    subtitle = "County-level US House election results",
+    caption = "Red = higher Republican vote share | Blue = higher Democratic vote share"
+  ) +
+  theme_void() +
+  theme(
+    plot.title = element_text(face = "bold", size = 16),
+    plot.subtitle = element_text(size = 11),
+    legend.position = "right"
+  )
+```
+
+
+
+*Figure 4.3. Exploratory comparison of report locations with political voting patterns (presentation slide 9).*
+
+The political map places individual reports over a regional voting-pattern background. The overlay is useful for generating questions, but it **does not show the political beliefs of the people who filed UFO reports**. Report locations and regional voting patterns are separate geographic measures. Testing an association would require documentation of the election data, appropriate geographic aggregation, and controls for population and other confounding factors. It would also be important to avoid assuming that an area-level relationship holds for individuals.
+
+### Military facilities
+
+```{r}
+#| echo: false
+ 
+# Get the 2010 military bases
+download.file("https://www2.census.gov/geo/tiger/TIGER2010/MIL/tl_2010_us_mil.zip",
+              "mil.zip", mode = "wb")
+unzip("mil.zip")
+bases <- st_read("tl_2010_us_mil.shp")
+
+# Turn each base area into one point
+sf_use_s2(FALSE)
+xy <- st_coordinates(st_centroid(st_geometry(bases)))
+bases <- data.frame(longitude = xy[, 1], latitude = xy[, 2])
+
+# Map it into the UFO data set
+ggplot() +
+  borders("state") +
+  geom_point(data = us_ufo, aes(longitude, latitude), color = "red", size = 0.3) +
+  geom_point(data = bases, aes(longitude, latitude), color = "black") +
+  coord_quickmap(xlim = c(-125, -66), ylim = c(24, 50)) +
+  labs(title = "UFO sightings (red) and military bases in 2010 (blue)") +
+  theme_void()
+```
+
+
+*Figure 4.4. Exploratory overlay of report locations (black) and military facilities (red), according to the group's presentation (slide 10).*
+
+Our second overlay raises the question of whether UFO reports cluster near military installations. The map illustrates possible proximity in some regions but **does not establish a relationship**. We would need reliable military-base locations, a defined distance threshold, and a comparison against what would be expected given population density and the distribution of settlements. A spatial overlap alone does not imply a military explanation for any reported sighting.
+
+## Key findings
+
+Taken together, the group's exploratory analysis suggests four main observations:
+
+1. **Reports often describe lights** rather than clearly defined object shapes.
+2. **Reporting varies by time:** summer months and nighttime hours appear more prominent in the charts.
+3. **Reports are geographically uneven,** but raw totals must be considered alongside population size and other reporting opportunities.
+4. **Reports change over the years,** although data coverage and changes in reporting behavior complicate interpretation of those trends.
+
+These are patterns in **human reports**, not evidence about the physical origins of unidentified phenomena.
+
+##  Limitations and next steps
+
+The primary source is a voluntary, self-reported database. Observation dates, durations, classifications, and locations can be missing, estimated, or inaccurate. People who notice and report unusual experiences may differ from those who do not. The figures also reflect different subsets and display ranges, so counts should not be compared between charts without checking the underlying filters.
+
+The next stage of the project could improve the analysis by adding **Census population data** to calculate reporting rates, examining trends within comparable time windows, checking the cause of the apparent post-2013 drop, and documenting the external political and military datasets more precisely. Additional environmental indicators such as light pollution could help test hypotheses about visibility, while recognizing that any observed association is not proof of causation.
+
+
+## Sources and reproducibility
+
+- [TidyTuesday: UFO Sightings (June 25, 2019)](https://github.com/rfordatascience/tidytuesday/tree/master/data/2019/2019-06-25)
+- [National UFO Reporting Center](https://nuforc.org/)
+- [Group 5 project repository](https://github.com/mac-ds112-f26/ds112-project-group-5)
+- [Individual exploratory analyses](https://github.com/mac-ds112-f26/ds112-project-group-5/tree/main/eda) — contains the R code used in exploratory work.
+
+
+##  Appendix:
+
+**How peer feedback shaped our questions** 
+
+Classmates encouraged us to look beyond basic report counts: consider U.S. Census information, compare metropolitan areas, examine population-density patterns, export higher-quality figures, and investigate trends around 2012. They also suggested considering religious demographics and developments in military or space technology. These suggestions clarify which additional datasets would be needed for a follow-up study. We do **not** present them as relationships established by the current UFO data.
 
