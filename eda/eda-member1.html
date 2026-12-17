@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>KL – Project Title</title>
+<title>KL – UFO Sightings</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -329,7 +329,7 @@ cookieconsent.run({
       <img src="../assets/sidebar-logo.png" alt="Random negative space illustration" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
       </a>
     <div class="sidebar-title mb-0 py-0">
-      <a href="../">Team Name</a> 
+      <a href="../">UFO Sightings</a> 
         <div class="sidebar-tools-main">
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
   <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
@@ -369,11 +369,6 @@ cookieconsent.run({
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../eda/eda-member2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">T.K.</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../eda/eda-member3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Member 3 First Name &amp; Last Name Initial</span></a>
   </div>
 </li>
       </ul>
@@ -439,6 +434,10 @@ cookieconsent.run({
   <ul class="collapse">
   <li><a href="#interpretation-2" id="toc-interpretation-2" class="nav-link" data-scroll-target="#interpretation-2">Interpretation</a></li>
   </ul></li>
+  <li><a href="#how-does-the-geography-of-ufo-sightings-change-over-time" id="toc-how-does-the-geography-of-ufo-sightings-change-over-time" class="nav-link" data-scroll-target="#how-does-the-geography-of-ufo-sightings-change-over-time">6. How Does the Geography of UFO Sightings Change Over Time?</a></li>
+  <li><a href="#add-a-year-and-a-time-period-to-each-us-sighting" id="toc-add-a-year-and-a-time-period-to-each-us-sighting" class="nav-link" data-scroll-target="#add-a-year-and-a-time-period-to-each-us-sighting">add a year and a time period to each US sighting,</a></li>
+  <li><a href="#and-turn-state-codes-tx-into-map-names-texas" id="toc-and-turn-state-codes-tx-into-map-names-texas" class="nav-link" data-scroll-target="#and-turn-state-codes-tx-into-map-names-texas">and turn state codes (“tx”) into map names (“texas”)</a></li>
+  <li><a href="#each-states-share-of-all-us-sightings-in-each-period" id="toc-each-states-share-of-all-us-sightings-in-each-period" class="nav-link" data-scroll-target="#each-states-share-of-all-us-sightings-in-each-period">each state’s share (%) of all US sightings in each period</a></li>
   <li><a href="#interpretation-3" id="toc-interpretation-3" class="nav-link" data-scroll-target="#interpretation-3">Interpretation</a>
   <ul class="collapse">
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
@@ -786,6 +785,186 @@ cookieconsent.run({
 </div>
 </div>
 </section>
+</section>
+<section id="how-does-the-geography-of-ufo-sightings-change-over-time" class="level2">
+<h2 class="anchored" data-anchor-id="how-does-the-geography-of-ufo-sightings-change-over-time">6. How Does the Geography of UFO Sightings Change Over Time?</h2>
+<p>Run this once in the Console first (not in the file): install.packages(c(“gganimate”, “gifski”, “maps”, “lubridate”, “tidyr”))</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-label="1"></a><span class="fu">library</span>(lubridate)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-label="2"></a><span class="fu">library</span>(tidyr)</span>
+<span id="cb22-3"><a href="#cb22-3" aria-label="3"></a><span class="fu">library</span>(gganimate)</span>
+<span id="cb22-4"><a href="#cb22-4" aria-label="4"></a></span>
+<span id="cb22-5"><a href="#cb22-5" aria-label="5"></a><span class="co"># add a year and a time period to each US sighting,</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-label="6"></a><span class="co"># and turn state codes ("tx") into map names ("texas")</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-label="7"></a>us_ufo_time <span class="ot">&lt;-</span> us_ufo <span class="sc">%&gt;%</span></span>
+<span id="cb22-8"><a href="#cb22-8" aria-label="8"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb22-9"><a href="#cb22-9" aria-label="9"></a>    <span class="at">year =</span> <span class="fu">year</span>(<span class="fu">mdy_hm</span>(date_time)),</span>
+<span id="cb22-10"><a href="#cb22-10" aria-label="10"></a>    <span class="at">period =</span> <span class="fu">case_when</span>(</span>
+<span id="cb22-11"><a href="#cb22-11" aria-label="11"></a>      year <span class="sc">&lt;</span> <span class="dv">1970</span> <span class="sc">~</span> <span class="st">"Before 1970"</span>,</span>
+<span id="cb22-12"><a href="#cb22-12" aria-label="12"></a>      year <span class="sc">&lt;</span> <span class="dv">1980</span> <span class="sc">~</span> <span class="st">"1970s"</span>,</span>
+<span id="cb22-13"><a href="#cb22-13" aria-label="13"></a>      year <span class="sc">&lt;</span> <span class="dv">1990</span> <span class="sc">~</span> <span class="st">"1980s"</span>,</span>
+<span id="cb22-14"><a href="#cb22-14" aria-label="14"></a>      year <span class="sc">&lt;</span> <span class="dv">2000</span> <span class="sc">~</span> <span class="st">"1990s"</span>,</span>
+<span id="cb22-15"><a href="#cb22-15" aria-label="15"></a>      year <span class="sc">&lt;</span> <span class="dv">2010</span> <span class="sc">~</span> <span class="st">"2000s"</span>,</span>
+<span id="cb22-16"><a href="#cb22-16" aria-label="16"></a>      <span class="cn">TRUE</span>        <span class="sc">~</span> <span class="st">"2010-2014"</span></span>
+<span id="cb22-17"><a href="#cb22-17" aria-label="17"></a>    ),</span>
+<span id="cb22-18"><a href="#cb22-18" aria-label="18"></a>    <span class="at">period =</span> <span class="fu">factor</span>(period, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Before 1970"</span>, <span class="st">"1970s"</span>, <span class="st">"1980s"</span>,</span>
+<span id="cb22-19"><a href="#cb22-19" aria-label="19"></a>                                       <span class="st">"1990s"</span>, <span class="st">"2000s"</span>, <span class="st">"2010-2014"</span>)),</span>
+<span id="cb22-20"><a href="#cb22-20" aria-label="20"></a>    <span class="at">region =</span> <span class="fu">tolower</span>(state.name[<span class="fu">match</span>(<span class="fu">toupper</span>(state), state.abb)])</span>
+<span id="cb22-21"><a href="#cb22-21" aria-label="21"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb22-22"><a href="#cb22-22" aria-label="22"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(year), <span class="sc">!</span><span class="fu">is.na</span>(region))</span>
+<span id="cb22-23"><a href="#cb22-23" aria-label="23"></a></span>
+<span id="cb22-24"><a href="#cb22-24" aria-label="24"></a><span class="co"># each state's share (%) of all US sightings in each period</span></span>
+<span id="cb22-25"><a href="#cb22-25" aria-label="25"></a>state_share <span class="ot">&lt;-</span> us_ufo_time <span class="sc">%&gt;%</span></span>
+<span id="cb22-26"><a href="#cb22-26" aria-label="26"></a>  <span class="fu">count</span>(period, region) <span class="sc">%&gt;%</span></span>
+<span id="cb22-27"><a href="#cb22-27" aria-label="27"></a>  <span class="fu">complete</span>(period, region, <span class="at">fill =</span> <span class="fu">list</span>(<span class="at">n =</span> <span class="dv">0</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb22-28"><a href="#cb22-28" aria-label="28"></a>  <span class="fu">group_by</span>(period) <span class="sc">%&gt;%</span></span>
+<span id="cb22-29"><a href="#cb22-29" aria-label="29"></a>  <span class="fu">mutate</span>(<span class="at">pct =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">%&gt;%</span></span>
+<span id="cb22-30"><a href="#cb22-30" aria-label="30"></a>  <span class="fu">ungroup</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-label="1"></a><span class="co"># top 5 states in each period</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-label="2"></a>state_share <span class="sc">%&gt;%</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-label="3"></a>  <span class="fu">group_by</span>(period) <span class="sc">%&gt;%</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-label="4"></a>  <span class="fu">slice_max</span>(pct, <span class="at">n =</span> <span class="dv">5</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-label="5"></a>  <span class="fu">mutate</span>(<span class="at">pct =</span> <span class="fu">round</span>(pct, <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 30 × 4
+# Groups:   period [6]
+   period      region           n   pct
+   &lt;fct&gt;       &lt;chr&gt;        &lt;int&gt; &lt;dbl&gt;
+ 1 Before 1970 california     186  12.4
+ 2 Before 1970 new york        98   6.6
+ 3 Before 1970 texas           95   6.4
+ 4 Before 1970 pennsylvania    80   5.3
+ 5 Before 1970 ohio            73   4.9
+ 6 1970s       california     226  12.2
+ 7 1970s       new york       123   6.6
+ 8 1970s       texas          117   6.3
+ 9 1970s       florida         90   4.9
+10 1970s       ohio            80   4.3
+# ℹ 20 more rows</code></pre>
+</div>
+</div>
+</section>
+<section id="add-a-year-and-a-time-period-to-each-us-sighting" class="level1">
+<h1>add a year and a time period to each US sighting,</h1>
+</section>
+<section id="and-turn-state-codes-tx-into-map-names-texas" class="level1">
+<h1>and turn state codes (“tx”) into map names (“texas”)</h1>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-label="1"></a>us_ufo_time <span class="ot">&lt;-</span> us_ufo <span class="sc">%&gt;%</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-label="2"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb25-3"><a href="#cb25-3" aria-label="3"></a>    <span class="at">year =</span> <span class="fu">year</span>(<span class="fu">mdy_hm</span>(date_time)),</span>
+<span id="cb25-4"><a href="#cb25-4" aria-label="4"></a>    <span class="at">period =</span> <span class="fu">case_when</span>(</span>
+<span id="cb25-5"><a href="#cb25-5" aria-label="5"></a>      year <span class="sc">&lt;</span> <span class="dv">1970</span> <span class="sc">~</span> <span class="st">"Before 1970"</span>,</span>
+<span id="cb25-6"><a href="#cb25-6" aria-label="6"></a>      year <span class="sc">&lt;</span> <span class="dv">1980</span> <span class="sc">~</span> <span class="st">"1970s"</span>,</span>
+<span id="cb25-7"><a href="#cb25-7" aria-label="7"></a>      year <span class="sc">&lt;</span> <span class="dv">1990</span> <span class="sc">~</span> <span class="st">"1980s"</span>,</span>
+<span id="cb25-8"><a href="#cb25-8" aria-label="8"></a>      year <span class="sc">&lt;</span> <span class="dv">2000</span> <span class="sc">~</span> <span class="st">"1990s"</span>,</span>
+<span id="cb25-9"><a href="#cb25-9" aria-label="9"></a>      year <span class="sc">&lt;</span> <span class="dv">2010</span> <span class="sc">~</span> <span class="st">"2000s"</span>,</span>
+<span id="cb25-10"><a href="#cb25-10" aria-label="10"></a>      <span class="cn">TRUE</span>        <span class="sc">~</span> <span class="st">"2010-2014"</span></span>
+<span id="cb25-11"><a href="#cb25-11" aria-label="11"></a>    ),</span>
+<span id="cb25-12"><a href="#cb25-12" aria-label="12"></a>    <span class="at">period =</span> <span class="fu">factor</span>(period, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Before 1970"</span>, <span class="st">"1970s"</span>, <span class="st">"1980s"</span>,</span>
+<span id="cb25-13"><a href="#cb25-13" aria-label="13"></a>                                       <span class="st">"1990s"</span>, <span class="st">"2000s"</span>, <span class="st">"2010-2014"</span>)),</span>
+<span id="cb25-14"><a href="#cb25-14" aria-label="14"></a>    <span class="at">region =</span> <span class="fu">tolower</span>(state.name[<span class="fu">match</span>(<span class="fu">toupper</span>(state), state.abb)])</span>
+<span id="cb25-15"><a href="#cb25-15" aria-label="15"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb25-16"><a href="#cb25-16" aria-label="16"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(year), <span class="sc">!</span><span class="fu">is.na</span>(region))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="each-states-share-of-all-us-sightings-in-each-period" class="level1">
+<h1>each state’s share (%) of all US sightings in each period</h1>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-label="1"></a>state_share <span class="ot">&lt;-</span> us_ufo_time <span class="sc">%&gt;%</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-label="2"></a>  <span class="fu">count</span>(period, region) <span class="sc">%&gt;%</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-label="3"></a>  <span class="fu">complete</span>(period, region, <span class="at">fill =</span> <span class="fu">list</span>(<span class="at">n =</span> <span class="dv">0</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-label="4"></a>  <span class="fu">group_by</span>(period) <span class="sc">%&gt;%</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-label="5"></a>  <span class="fu">mutate</span>(<span class="at">pct =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">%&gt;%</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-label="6"></a>  <span class="fu">ungroup</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-label="1"></a><span class="co"># top 5 states in each period</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-label="2"></a>state_share <span class="sc">%&gt;%</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-label="3"></a>  <span class="fu">group_by</span>(period) <span class="sc">%&gt;%</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-label="4"></a>  <span class="fu">slice_max</span>(pct, <span class="at">n =</span> <span class="dv">5</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-label="5"></a>  <span class="fu">mutate</span>(<span class="at">pct =</span> <span class="fu">round</span>(pct, <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 30 × 4
+# Groups:   period [6]
+   period      region           n   pct
+   &lt;fct&gt;       &lt;chr&gt;        &lt;int&gt; &lt;dbl&gt;
+ 1 Before 1970 california     186  12.4
+ 2 Before 1970 new york        98   6.6
+ 3 Before 1970 texas           95   6.4
+ 4 Before 1970 pennsylvania    80   5.3
+ 5 Before 1970 ohio            73   4.9
+ 6 1970s       california     226  12.2
+ 7 1970s       new york       123   6.6
+ 8 1970s       texas          117   6.3
+ 9 1970s       florida         90   4.9
+10 1970s       ohio            80   4.3
+# ℹ 20 more rows</code></pre>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-label="1"></a><span class="co"># state outlines saved as a plain data file (no maps package needed)</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-label="2"></a>us_states <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"../data/us_states.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb29-3"><a href="#cb29-3" aria-label="3"></a></span>
+<span id="cb29-4"><a href="#cb29-4" aria-label="4"></a><span class="co"># US sightings from 1990 on, lower 48 states only</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-label="5"></a>ufo_points <span class="ot">&lt;-</span> us_ufo <span class="sc">%&gt;%</span></span>
+<span id="cb29-6"><a href="#cb29-6" aria-label="6"></a>  <span class="fu">mutate</span>(<span class="at">year =</span> <span class="fu">year</span>(<span class="fu">mdy_hm</span>(date_time))) <span class="sc">%&gt;%</span></span>
+<span id="cb29-7"><a href="#cb29-7" aria-label="7"></a>  <span class="fu">filter</span>(year <span class="sc">&gt;=</span> <span class="dv">1990</span>,</span>
+<span id="cb29-8"><a href="#cb29-8" aria-label="8"></a>         <span class="fu">between</span>(longitude, <span class="sc">-</span><span class="dv">125</span>, <span class="sc">-</span><span class="dv">66</span>),</span>
+<span id="cb29-9"><a href="#cb29-9" aria-label="9"></a>         <span class="fu">between</span>(latitude, <span class="dv">24</span>, <span class="dv">50</span>))</span>
+<span id="cb29-10"><a href="#cb29-10" aria-label="10"></a></span>
+<span id="cb29-11"><a href="#cb29-11" aria-label="11"></a>ufo_anim <span class="ot">&lt;-</span> <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb29-12"><a href="#cb29-12" aria-label="12"></a>  <span class="fu">geom_polygon</span>(<span class="at">data =</span> us_states, <span class="fu">aes</span>(<span class="at">x =</span> long, <span class="at">y =</span> lat, <span class="at">group =</span> group),</span>
+<span id="cb29-13"><a href="#cb29-13" aria-label="13"></a>               <span class="at">fill =</span> <span class="st">"gray92"</span>, <span class="at">color =</span> <span class="st">"gray60"</span>, <span class="at">linewidth =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
+<span id="cb29-14"><a href="#cb29-14" aria-label="14"></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> ufo_points, <span class="fu">aes</span>(<span class="at">x =</span> longitude, <span class="at">y =</span> latitude),</span>
+<span id="cb29-15"><a href="#cb29-15" aria-label="15"></a>             <span class="at">color =</span> <span class="st">"#E4572E"</span>, <span class="at">size =</span> <span class="fl">0.7</span>, <span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
+<span id="cb29-16"><a href="#cb29-16" aria-label="16"></a>  <span class="fu">coord_quickmap</span>() <span class="sc">+</span></span>
+<span id="cb29-17"><a href="#cb29-17" aria-label="17"></a>  <span class="fu">labs</span>(</span>
+<span id="cb29-18"><a href="#cb29-18" aria-label="18"></a>    <span class="at">title =</span> <span class="st">"UFO sightings in {current_frame}"</span>,</span>
+<span id="cb29-19"><a href="#cb29-19" aria-label="19"></a>    <span class="at">subtitle =</span> <span class="st">"Each dot is one reported sighting"</span>,</span>
+<span id="cb29-20"><a href="#cb29-20" aria-label="20"></a>    <span class="at">caption =</span> <span class="st">"Data: NUFORC via TidyTuesday"</span></span>
+<span id="cb29-21"><a href="#cb29-21" aria-label="21"></a>  ) <span class="sc">+</span></span>
+<span id="cb29-22"><a href="#cb29-22" aria-label="22"></a>  <span class="fu">theme_void</span>() <span class="sc">+</span></span>
+<span id="cb29-23"><a href="#cb29-23" aria-label="23"></a>  <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">18</span>, <span class="at">face =</span> <span class="st">"bold"</span>),</span>
+<span id="cb29-24"><a href="#cb29-24" aria-label="24"></a>        <span class="at">plot.background =</span> <span class="fu">element_rect</span>(<span class="at">fill =</span> <span class="st">"white"</span>, <span class="at">color =</span> <span class="cn">NA</span>)) <span class="sc">+</span></span>
+<span id="cb29-25"><a href="#cb29-25" aria-label="25"></a>  <span class="fu">transition_manual</span>(year)</span>
+<span id="cb29-26"><a href="#cb29-26" aria-label="26"></a></span>
+<span id="cb29-27"><a href="#cb29-27" aria-label="27"></a><span class="fu">animate</span>(</span>
+<span id="cb29-28"><a href="#cb29-28" aria-label="28"></a>  ufo_anim,</span>
+<span id="cb29-29"><a href="#cb29-29" aria-label="29"></a>  <span class="at">fps =</span> <span class="dv">4</span>,</span>
+<span id="cb29-30"><a href="#cb29-30" aria-label="30"></a>  <span class="at">width =</span> <span class="dv">800</span>,</span>
+<span id="cb29-31"><a href="#cb29-31" aria-label="31"></a>  <span class="at">height =</span> <span class="dv">500</span>,</span>
+<span id="cb29-32"><a href="#cb29-32" aria-label="32"></a>  <span class="at">units =</span> <span class="st">"px"</span>,</span>
+<span id="cb29-33"><a href="#cb29-33" aria-label="33"></a>  <span class="at">res =</span> <span class="dv">96</span></span>
+<span id="cb29-34"><a href="#cb29-34" aria-label="34"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="eda-member1_files/figure-html/unnamed-chunk-17-1.gif" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
 </section>
 <section id="interpretation-3" class="level1">
 <h1>Interpretation</h1>
@@ -1284,201 +1463,334 @@ cookieconsent.run({
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb22-1"><a href="#cb22-1" aria-label="1"></a><span class="co">---</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-label="2"></a><span class="an">title:</span><span class="co"> "KL"</span></span>
-<span id="cb22-3"><a href="#cb22-3" aria-label="3"></a><span class="co">---</span></span>
-<span id="cb22-4"><a href="#cb22-4" aria-label="4"></a></span>
-<span id="cb22-5"><a href="#cb22-5" aria-label="5"></a>Your exploratory data analysis of the team datasets go here.</span>
-<span id="cb22-6"><a href="#cb22-6" aria-label="6"></a></span>
-<span id="cb22-7"><a href="#cb22-7" aria-label="7"></a> Exploring UFO Sightings in the United States</span>
-<span id="cb22-8"><a href="#cb22-8" aria-label="8"></a></span>
-<span id="cb22-9"><a href="#cb22-9" aria-label="9"></a><span class="fu">## Introduction</span></span>
-<span id="cb22-10"><a href="#cb22-10" aria-label="10"></a></span>
-<span id="cb22-11"><a href="#cb22-11" aria-label="11"></a>For this exploratory data analysis, I am using</span>
-<span id="cb22-12"><a href="#cb22-12" aria-label="12"></a>a dataset of reported UFO sightings from</span>
-<span id="cb22-13"><a href="#cb22-13" aria-label="13"></a>TidyTuesday. I want to explore where UFO</span>
-<span id="cb22-14"><a href="#cb22-14" aria-label="14"></a>sightings are reported most frequently, what</span>
-<span id="cb22-15"><a href="#cb22-15" aria-label="15"></a>shapes people report seeing, and how long</span>
-<span id="cb22-16"><a href="#cb22-16" aria-label="16"></a>these encounters typically last.</span>
-<span id="cb22-17"><a href="#cb22-17" aria-label="17"></a></span>
-<span id="cb22-18"><a href="#cb22-18" aria-label="18"></a><span class="fu">## 1. Loading the Data</span></span>
-<span id="cb22-19"><a href="#cb22-19" aria-label="19"></a></span>
-<span id="cb22-22"><a href="#cb22-22" aria-label="20"></a><span class="in">```{r}</span></span>
-<span id="cb22-23"><a href="#cb22-23" aria-label="21"></a><span class="fu">library</span>(readr)</span>
-<span id="cb22-24"><a href="#cb22-24" aria-label="22"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb22-25"><a href="#cb22-25" aria-label="23"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb22-26"><a href="#cb22-26" aria-label="24"></a></span>
-<span id="cb22-27"><a href="#cb22-27" aria-label="25"></a>ufo_sightings <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(</span>
-<span id="cb22-28"><a href="#cb22-28" aria-label="26"></a>  <span class="st">"https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2019/2019-06-25/ufo_sightings.csv"</span></span>
-<span id="cb22-29"><a href="#cb22-29" aria-label="27"></a>)</span>
-<span id="cb22-30"><a href="#cb22-30" aria-label="28"></a></span>
-<span id="cb22-31"><a href="#cb22-31" aria-label="29"></a><span class="fu">head</span>(ufo_sightings)</span>
-<span id="cb22-32"><a href="#cb22-32" aria-label="30"></a><span class="in">```</span></span>
-<span id="cb22-33"><a href="#cb22-33" aria-label="31"></a></span>
-<span id="cb22-34"><a href="#cb22-34" aria-label="32"></a><span class="fu">## 2. Understanding the Dataset</span></span>
-<span id="cb22-35"><a href="#cb22-35" aria-label="33"></a></span>
-<span id="cb22-38"><a href="#cb22-38" aria-label="34"></a><span class="in">```{r}</span></span>
-<span id="cb22-39"><a href="#cb22-39" aria-label="35"></a><span class="fu">dim</span>(ufo_sightings)</span>
-<span id="cb22-40"><a href="#cb22-40" aria-label="36"></a><span class="fu">names</span>(ufo_sightings)</span>
-<span id="cb22-41"><a href="#cb22-41" aria-label="37"></a><span class="fu">summary</span>(ufo_sightings)</span>
-<span id="cb22-42"><a href="#cb22-42" aria-label="38"></a><span class="in">```</span></span>
-<span id="cb22-43"><a href="#cb22-43" aria-label="39"></a></span>
-<span id="cb22-44"><a href="#cb22-44" aria-label="40"></a>These functions help me understand the size</span>
-<span id="cb22-45"><a href="#cb22-45" aria-label="41"></a>of the dataset, the available variables,</span>
-<span id="cb22-46"><a href="#cb22-46" aria-label="42"></a>and their general characteristics.</span>
-<span id="cb22-47"><a href="#cb22-47" aria-label="43"></a></span>
-<span id="cb22-48"><a href="#cb22-48" aria-label="44"></a><span class="fu">## 3. Most Common UFO Shapes</span></span>
-<span id="cb22-49"><a href="#cb22-49" aria-label="45"></a></span>
-<span id="cb22-52"><a href="#cb22-52" aria-label="46"></a><span class="in">```{r}</span></span>
-<span id="cb22-53"><a href="#cb22-53" aria-label="47"></a>ufo_sightings <span class="sc">%&gt;%</span></span>
-<span id="cb22-54"><a href="#cb22-54" aria-label="48"></a>  <span class="fu">count</span>(ufo_shape, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb22-55"><a href="#cb22-55" aria-label="49"></a>  <span class="fu">head</span>(<span class="dv">10</span>)</span>
-<span id="cb22-56"><a href="#cb22-56" aria-label="50"></a><span class="in">```</span></span>
-<span id="cb22-57"><a href="#cb22-57" aria-label="51"></a></span>
-<span id="cb22-60"><a href="#cb22-60" aria-label="52"></a><span class="in">```{r}</span></span>
-<span id="cb22-61"><a href="#cb22-61" aria-label="53"></a>ufo_sightings <span class="sc">%&gt;%</span></span>
-<span id="cb22-62"><a href="#cb22-62" aria-label="54"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(ufo_shape)) <span class="sc">%&gt;%</span></span>
-<span id="cb22-63"><a href="#cb22-63" aria-label="55"></a>  <span class="fu">count</span>(ufo_shape, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb22-64"><a href="#cb22-64" aria-label="56"></a>  <span class="fu">head</span>(<span class="dv">10</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb22-65"><a href="#cb22-65" aria-label="57"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(ufo_shape, n), <span class="at">y =</span> n)) <span class="sc">+</span></span>
-<span id="cb22-66"><a href="#cb22-66" aria-label="58"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
-<span id="cb22-67"><a href="#cb22-67" aria-label="59"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
-<span id="cb22-68"><a href="#cb22-68" aria-label="60"></a>  <span class="fu">labs</span>(</span>
-<span id="cb22-69"><a href="#cb22-69" aria-label="61"></a>    <span class="at">title =</span> <span class="st">"10 Most Commonly Reported UFO Shapes"</span>,</span>
-<span id="cb22-70"><a href="#cb22-70" aria-label="62"></a>    <span class="at">x =</span> <span class="st">"UFO Shape"</span>,</span>
-<span id="cb22-71"><a href="#cb22-71" aria-label="63"></a>    <span class="at">y =</span> <span class="st">"Number of Reports"</span></span>
-<span id="cb22-72"><a href="#cb22-72" aria-label="64"></a>  )</span>
-<span id="cb22-73"><a href="#cb22-73" aria-label="65"></a><span class="in">```</span></span>
-<span id="cb22-74"><a href="#cb22-74" aria-label="66"></a></span>
-<span id="cb22-75"><a href="#cb22-75" aria-label="67"></a><span class="fu">### Interpretation</span></span>
-<span id="cb22-76"><a href="#cb22-76" aria-label="68"></a></span>
-<span id="cb22-77"><a href="#cb22-77" aria-label="69"></a>The bar chart shows that "light" is by far the most frequently reported UFO shape, with approximately 16,500 sightings. Triangle and circle are the next most common shapes, each with around 7,500–8,000 reports. In contrast, formation and oval shapes appear less frequently.</span>
-<span id="cb22-78"><a href="#cb22-78" aria-label="70"></a></span>
-<span id="cb22-79"><a href="#cb22-79" aria-label="71"></a>One interesting observation is that many reports involve lights rather than clearly defined physical shapes. This could suggest that people often observe distant or unclear objects rather than objects with recognizable outlines.</span>
-<span id="cb22-80"><a href="#cb22-80" aria-label="72"></a></span>
-<span id="cb22-81"><a href="#cb22-81" aria-label="73"></a><span class="fu">## 4. UFO Sightings by State</span></span>
-<span id="cb22-82"><a href="#cb22-82" aria-label="74"></a></span>
-<span id="cb22-83"><a href="#cb22-83" aria-label="75"></a>First, I will focus on reported sightings</span>
-<span id="cb22-84"><a href="#cb22-84" aria-label="76"></a>from the United States.</span>
-<span id="cb22-85"><a href="#cb22-85" aria-label="77"></a></span>
-<span id="cb22-88"><a href="#cb22-88" aria-label="78"></a><span class="in">```{r}</span></span>
-<span id="cb22-89"><a href="#cb22-89" aria-label="79"></a>us_ufo <span class="ot">&lt;-</span> ufo_sightings <span class="sc">%&gt;%</span></span>
-<span id="cb22-90"><a href="#cb22-90" aria-label="80"></a>  <span class="fu">filter</span>(country <span class="sc">==</span> <span class="st">"us"</span>, <span class="sc">!</span><span class="fu">is.na</span>(state))</span>
-<span id="cb22-91"><a href="#cb22-91" aria-label="81"></a><span class="in">```</span></span>
-<span id="cb22-92"><a href="#cb22-92" aria-label="82"></a></span>
-<span id="cb22-95"><a href="#cb22-95" aria-label="83"></a><span class="in">```{r}</span></span>
-<span id="cb22-96"><a href="#cb22-96" aria-label="84"></a>us_ufo <span class="sc">%&gt;%</span></span>
-<span id="cb22-97"><a href="#cb22-97" aria-label="85"></a>  <span class="fu">count</span>(state, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb22-98"><a href="#cb22-98" aria-label="86"></a>  <span class="fu">head</span>(<span class="dv">10</span>)</span>
-<span id="cb22-99"><a href="#cb22-99" aria-label="87"></a><span class="in">```</span></span>
-<span id="cb22-100"><a href="#cb22-100" aria-label="88"></a></span>
-<span id="cb22-103"><a href="#cb22-103" aria-label="89"></a><span class="in">```{r}</span></span>
-<span id="cb22-104"><a href="#cb22-104" aria-label="90"></a>us_ufo <span class="sc">%&gt;%</span></span>
-<span id="cb22-105"><a href="#cb22-105" aria-label="91"></a>  <span class="fu">count</span>(state, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb22-106"><a href="#cb22-106" aria-label="92"></a>  <span class="fu">head</span>(<span class="dv">10</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb22-107"><a href="#cb22-107" aria-label="93"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(state, n), <span class="at">y =</span> n)) <span class="sc">+</span></span>
-<span id="cb22-108"><a href="#cb22-108" aria-label="94"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"darkgreen"</span>) <span class="sc">+</span></span>
-<span id="cb22-109"><a href="#cb22-109" aria-label="95"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
-<span id="cb22-110"><a href="#cb22-110" aria-label="96"></a>  <span class="fu">labs</span>(</span>
-<span id="cb22-111"><a href="#cb22-111" aria-label="97"></a>    <span class="at">title =</span> <span class="st">"Top 10 States with UFO Reports"</span>,</span>
-<span id="cb22-112"><a href="#cb22-112" aria-label="98"></a>    <span class="at">x =</span> <span class="st">"State"</span>,</span>
-<span id="cb22-113"><a href="#cb22-113" aria-label="99"></a>    <span class="at">y =</span> <span class="st">"Number of Reports"</span></span>
-<span id="cb22-114"><a href="#cb22-114" aria-label="100"></a>  )</span>
-<span id="cb22-115"><a href="#cb22-115" aria-label="101"></a><span class="in">```</span></span>
-<span id="cb22-116"><a href="#cb22-116" aria-label="102"></a></span>
-<span id="cb22-117"><a href="#cb22-117" aria-label="103"></a><span class="fu">### Interpretation</span></span>
-<span id="cb22-118"><a href="#cb22-118" aria-label="104"></a>The bar chart shows that California has the highest number of reported UFO sightings, with approximately 9,000 reports, nearly twice as many as Washington and Florida. Other states with relatively high numbers of reports include Texas and New York.</span>
-<span id="cb22-119"><a href="#cb22-119" aria-label="105"></a></span>
-<span id="cb22-120"><a href="#cb22-120" aria-label="106"></a>One interesting observation is that the highest numbers of sightings are not limited to the most populated states. For example, Washington reports slightly more sightings than Florida and Texas, despite having a smaller population. This suggests that factors beyond population size, such as geographic location, outdoor activities, or reporting behavior, might influence the number of UFO reports.</span>
-<span id="cb22-121"><a href="#cb22-121" aria-label="107"></a></span>
-<span id="cb22-122"><a href="#cb22-122" aria-label="108"></a>However, because this graph shows total reports rather than reports per capita, we cannot conclude that UFO sightings are more common for an individual living in one state than another.</span>
-<span id="cb22-123"><a href="#cb22-123" aria-label="109"></a></span>
-<span id="cb22-124"><a href="#cb22-124" aria-label="110"></a></span>
-<span id="cb22-125"><a href="#cb22-125" aria-label="111"></a><span class="fu">## 5. How Long Do UFO Encounters Last?</span></span>
-<span id="cb22-126"><a href="#cb22-126" aria-label="112"></a></span>
-<span id="cb22-129"><a href="#cb22-129" aria-label="113"></a><span class="in">```{r}</span></span>
-<span id="cb22-130"><a href="#cb22-130" aria-label="114"></a><span class="fu">summary</span>(us_ufo<span class="sc">$</span>encounter_length)</span>
-<span id="cb22-131"><a href="#cb22-131" aria-label="115"></a><span class="in">```</span></span>
-<span id="cb22-132"><a href="#cb22-132" aria-label="116"></a></span>
-<span id="cb22-135"><a href="#cb22-135" aria-label="117"></a><span class="in">```{r}</span></span>
-<span id="cb22-136"><a href="#cb22-136" aria-label="118"></a>us_ufo <span class="sc">%&gt;%</span></span>
-<span id="cb22-137"><a href="#cb22-137" aria-label="119"></a>  <span class="fu">filter</span>(</span>
-<span id="cb22-138"><a href="#cb22-138" aria-label="120"></a>    <span class="sc">!</span><span class="fu">is.na</span>(encounter_length),</span>
-<span id="cb22-139"><a href="#cb22-139" aria-label="121"></a>    encounter_length <span class="sc">&gt;</span> <span class="dv">0</span>,</span>
-<span id="cb22-140"><a href="#cb22-140" aria-label="122"></a>    encounter_length <span class="sc">&lt;=</span> <span class="dv">600</span></span>
-<span id="cb22-141"><a href="#cb22-141" aria-label="123"></a>  ) <span class="sc">%&gt;%</span></span>
-<span id="cb22-142"><a href="#cb22-142" aria-label="124"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> encounter_length)) <span class="sc">+</span></span>
-<span id="cb22-143"><a href="#cb22-143" aria-label="125"></a>  <span class="fu">geom_histogram</span>(</span>
-<span id="cb22-144"><a href="#cb22-144" aria-label="126"></a>    <span class="at">bins =</span> <span class="dv">30</span>,</span>
-<span id="cb22-145"><a href="#cb22-145" aria-label="127"></a>    <span class="at">fill =</span> <span class="st">"orange"</span>,</span>
-<span id="cb22-146"><a href="#cb22-146" aria-label="128"></a>    <span class="at">color =</span> <span class="st">"white"</span></span>
-<span id="cb22-147"><a href="#cb22-147" aria-label="129"></a>  ) <span class="sc">+</span></span>
-<span id="cb22-148"><a href="#cb22-148" aria-label="130"></a>  <span class="fu">labs</span>(</span>
-<span id="cb22-149"><a href="#cb22-149" aria-label="131"></a>    <span class="at">title =</span> <span class="st">"Duration of Reported UFO Encounters"</span>,</span>
-<span id="cb22-150"><a href="#cb22-150" aria-label="132"></a>    <span class="at">x =</span> <span class="st">"Duration (seconds)"</span>,</span>
-<span id="cb22-151"><a href="#cb22-151" aria-label="133"></a>    <span class="at">y =</span> <span class="st">"Number of Reports"</span></span>
-<span id="cb22-152"><a href="#cb22-152" aria-label="134"></a>  )</span>
-<span id="cb22-153"><a href="#cb22-153" aria-label="135"></a><span class="in">```</span></span>
-<span id="cb22-154"><a href="#cb22-154" aria-label="136"></a></span>
-<span id="cb22-155"><a href="#cb22-155" aria-label="137"></a>This graph focuses on encounters lasting</span>
-<span id="cb22-156"><a href="#cb22-156" aria-label="138"></a>10 minutes or less so shorter encounters</span>
-<span id="cb22-157"><a href="#cb22-157" aria-label="139"></a>are easier to visualize.</span>
-<span id="cb22-158"><a href="#cb22-158" aria-label="140"></a></span>
-<span id="cb22-159"><a href="#cb22-159" aria-label="141"></a><span class="fu">### Interpretation</span></span>
-<span id="cb22-160"><a href="#cb22-160" aria-label="142"></a>The histogram shows that many reported UFO encounters last for relatively short periods. There are noticeable peaks at rounded durations, such as 60, 120, 300, and 600 seconds. This suggests that witnesses may estimate the duration of sightings rather than record exact measurements.</span>
-<span id="cb22-161"><a href="#cb22-161" aria-label="143"></a></span>
-<span id="cb22-162"><a href="#cb22-162" aria-label="144"></a>The distribution is also uneven, with many observations concentrated at shorter durations. Because the graph only includes encounters lasting 600 seconds or less, it does not show the full range of durations in the dataset.</span>
-<span id="cb22-163"><a href="#cb22-163" aria-label="145"></a></span>
-<span id="cb22-164"><a href="#cb22-164" aria-label="146"></a>#6. How long is a typical reported encounter for each UFO shape?</span>
-<span id="cb22-165"><a href="#cb22-165" aria-label="147"></a></span>
-<span id="cb22-168"><a href="#cb22-168" aria-label="148"></a><span class="in">```{r}</span></span>
-<span id="cb22-169"><a href="#cb22-169" aria-label="149"></a>shape_duration <span class="ot">&lt;-</span> us_ufo <span class="sc">%&gt;%</span></span>
-<span id="cb22-170"><a href="#cb22-170" aria-label="150"></a>  <span class="fu">filter</span>(</span>
-<span id="cb22-171"><a href="#cb22-171" aria-label="151"></a>    <span class="sc">!</span><span class="fu">is.na</span>(ufo_shape),</span>
-<span id="cb22-172"><a href="#cb22-172" aria-label="152"></a>    <span class="sc">!</span><span class="fu">is.na</span>(encounter_length),</span>
-<span id="cb22-173"><a href="#cb22-173" aria-label="153"></a>    encounter_length <span class="sc">&gt;</span> <span class="dv">0</span></span>
-<span id="cb22-174"><a href="#cb22-174" aria-label="154"></a>  ) <span class="sc">%&gt;%</span></span>
-<span id="cb22-175"><a href="#cb22-175" aria-label="155"></a>  <span class="fu">group_by</span>(ufo_shape) <span class="sc">%&gt;%</span></span>
-<span id="cb22-176"><a href="#cb22-176" aria-label="156"></a>  <span class="fu">summarize</span>(</span>
-<span id="cb22-177"><a href="#cb22-177" aria-label="157"></a>    <span class="at">reports =</span> <span class="fu">n</span>(),</span>
-<span id="cb22-178"><a href="#cb22-178" aria-label="158"></a>    <span class="at">median_minutes =</span> <span class="fu">median</span>(encounter_length) <span class="sc">/</span> <span class="dv">60</span>,</span>
-<span id="cb22-179"><a href="#cb22-179" aria-label="159"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
-<span id="cb22-180"><a href="#cb22-180" aria-label="160"></a>  ) <span class="sc">%&gt;%</span></span>
-<span id="cb22-181"><a href="#cb22-181" aria-label="161"></a>  <span class="fu">filter</span>(reports <span class="sc">&gt;=</span> <span class="dv">100</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb22-182"><a href="#cb22-182" aria-label="162"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(reports)) <span class="sc">%&gt;%</span></span>
-<span id="cb22-183"><a href="#cb22-183" aria-label="163"></a>  <span class="fu">head</span>(<span class="dv">10</span>)</span>
-<span id="cb22-184"><a href="#cb22-184" aria-label="164"></a></span>
-<span id="cb22-185"><a href="#cb22-185" aria-label="165"></a>shape_duration</span>
-<span id="cb22-186"><a href="#cb22-186" aria-label="166"></a></span>
-<span id="cb22-187"><a href="#cb22-187" aria-label="167"></a><span class="in">```</span></span>
-<span id="cb22-190"><a href="#cb22-190" aria-label="168"></a><span class="in">```{r}</span></span>
-<span id="cb22-191"><a href="#cb22-191" aria-label="169"></a><span class="fu">ggplot</span>(shape_duration,</span>
-<span id="cb22-192"><a href="#cb22-192" aria-label="170"></a>       <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(ufo_shape, median_minutes),</span>
-<span id="cb22-193"><a href="#cb22-193" aria-label="171"></a>           <span class="at">y =</span> median_minutes)) <span class="sc">+</span></span>
-<span id="cb22-194"><a href="#cb22-194" aria-label="172"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"purple"</span>) <span class="sc">+</span></span>
-<span id="cb22-195"><a href="#cb22-195" aria-label="173"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
-<span id="cb22-196"><a href="#cb22-196" aria-label="174"></a>  <span class="fu">labs</span>(</span>
-<span id="cb22-197"><a href="#cb22-197" aria-label="175"></a>    <span class="at">title =</span> <span class="st">"Typical UFO Encounter Duration by Shape"</span>,</span>
-<span id="cb22-198"><a href="#cb22-198" aria-label="176"></a>    <span class="at">x =</span> <span class="st">"UFO Shape"</span>,</span>
-<span id="cb22-199"><a href="#cb22-199" aria-label="177"></a>    <span class="at">y =</span> <span class="st">"Median Duration (Minutes)"</span></span>
-<span id="cb22-200"><a href="#cb22-200" aria-label="178"></a>  ) <span class="sc">+</span></span>
-<span id="cb22-201"><a href="#cb22-201" aria-label="179"></a>  <span class="fu">theme_minimal</span>()</span>
-<span id="cb22-202"><a href="#cb22-202" aria-label="180"></a></span>
-<span id="cb22-203"><a href="#cb22-203" aria-label="181"></a><span class="in">```</span></span>
-<span id="cb22-204"><a href="#cb22-204" aria-label="182"></a><span class="fu"># Interpretation</span></span>
-<span id="cb22-205"><a href="#cb22-205" aria-label="183"></a></span>
-<span id="cb22-206"><a href="#cb22-206" aria-label="184"></a></span>
-<span id="cb22-207"><a href="#cb22-207" aria-label="185"></a></span>
-<span id="cb22-208"><a href="#cb22-208" aria-label="186"></a>The bar chart shows that most reported UFO shapes have a similar median encounter duration of approximately 3 minutes. However, disk-shaped UFOs have the longest median duration at 4 minutes, while fireballs have the shortest at 2 minutes.</span>
-<span id="cb22-209"><a href="#cb22-209" aria-label="187"></a></span>
-<span id="cb22-210"><a href="#cb22-210" aria-label="188"></a>Interestingly, although lights are the most frequently reported UFO shape, they do not have the longest encounter duration. This suggests that the frequency of a reported shape does not necessarily correspond to how long the encounter lasts. Overall, the differences in median duration are relatively small, although certain shapes appear to be associated with slightly longer sightings.</span>
-<span id="cb22-211"><a href="#cb22-211" aria-label="189"></a></span>
-<span id="cb22-212"><a href="#cb22-212" aria-label="190"></a></span>
-<span id="cb22-213"><a href="#cb22-213" aria-label="191"></a><span class="fu">### Conclusion</span></span>
-<span id="cb22-214"><a href="#cb22-214" aria-label="192"></a></span>
-<span id="cb22-215"><a href="#cb22-215" aria-label="193"></a>The results show that California has the highest number of reported UFO sightings, while lights are the most commonly reported UFO shape. Most encounters are relatively short, although reported durations vary. When comparing UFO shapes, most categories have a median duration of approximately 3 minutes, while disk-shaped UFOs tend to have slightly longer encounters and fireballs have shorter ones.</span>
-<span id="cb22-216"><a href="#cb22-216" aria-label="194"></a></span>
-<span id="cb22-217"><a href="#cb22-217" aria-label="195"></a>Overall, these findings suggest that reported UFO sightings vary by location and shape, but differences in encounter duration between shapes are relatively modest. However, because these sightings are self-reported, factors such as population size, observation conditions, and differences in how witnesses describe their experiences may influence the results. Further research could explore whether population density, light pollution, or geographic characteristics help explain these patterns.</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb30-1"><a href="#cb30-1" aria-label="1"></a><span class="co">---</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-label="2"></a><span class="an">title:</span><span class="co"> "KL"</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-label="3"></a><span class="co">---</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-label="4"></a></span>
+<span id="cb30-5"><a href="#cb30-5" aria-label="5"></a>Your exploratory data analysis of the team datasets go here.</span>
+<span id="cb30-6"><a href="#cb30-6" aria-label="6"></a></span>
+<span id="cb30-7"><a href="#cb30-7" aria-label="7"></a> Exploring UFO Sightings in the United States</span>
+<span id="cb30-8"><a href="#cb30-8" aria-label="8"></a></span>
+<span id="cb30-9"><a href="#cb30-9" aria-label="9"></a><span class="fu">## Introduction</span></span>
+<span id="cb30-10"><a href="#cb30-10" aria-label="10"></a></span>
+<span id="cb30-11"><a href="#cb30-11" aria-label="11"></a>For this exploratory data analysis, I am using</span>
+<span id="cb30-12"><a href="#cb30-12" aria-label="12"></a>a dataset of reported UFO sightings from</span>
+<span id="cb30-13"><a href="#cb30-13" aria-label="13"></a>TidyTuesday. I want to explore where UFO</span>
+<span id="cb30-14"><a href="#cb30-14" aria-label="14"></a>sightings are reported most frequently, what</span>
+<span id="cb30-15"><a href="#cb30-15" aria-label="15"></a>shapes people report seeing, and how long</span>
+<span id="cb30-16"><a href="#cb30-16" aria-label="16"></a>these encounters typically last.</span>
+<span id="cb30-17"><a href="#cb30-17" aria-label="17"></a></span>
+<span id="cb30-18"><a href="#cb30-18" aria-label="18"></a><span class="fu">## 1. Loading the Data</span></span>
+<span id="cb30-19"><a href="#cb30-19" aria-label="19"></a></span>
+<span id="cb30-22"><a href="#cb30-22" aria-label="20"></a><span class="in">```{r}</span></span>
+<span id="cb30-23"><a href="#cb30-23" aria-label="21"></a><span class="fu">library</span>(readr)</span>
+<span id="cb30-24"><a href="#cb30-24" aria-label="22"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb30-25"><a href="#cb30-25" aria-label="23"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb30-26"><a href="#cb30-26" aria-label="24"></a></span>
+<span id="cb30-27"><a href="#cb30-27" aria-label="25"></a>ufo_sightings <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(</span>
+<span id="cb30-28"><a href="#cb30-28" aria-label="26"></a>  <span class="st">"https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2019/2019-06-25/ufo_sightings.csv"</span></span>
+<span id="cb30-29"><a href="#cb30-29" aria-label="27"></a>)</span>
+<span id="cb30-30"><a href="#cb30-30" aria-label="28"></a></span>
+<span id="cb30-31"><a href="#cb30-31" aria-label="29"></a><span class="fu">head</span>(ufo_sightings)</span>
+<span id="cb30-32"><a href="#cb30-32" aria-label="30"></a><span class="in">```</span></span>
+<span id="cb30-33"><a href="#cb30-33" aria-label="31"></a></span>
+<span id="cb30-34"><a href="#cb30-34" aria-label="32"></a><span class="fu">## 2. Understanding the Dataset</span></span>
+<span id="cb30-35"><a href="#cb30-35" aria-label="33"></a></span>
+<span id="cb30-38"><a href="#cb30-38" aria-label="34"></a><span class="in">```{r}</span></span>
+<span id="cb30-39"><a href="#cb30-39" aria-label="35"></a><span class="fu">dim</span>(ufo_sightings)</span>
+<span id="cb30-40"><a href="#cb30-40" aria-label="36"></a><span class="fu">names</span>(ufo_sightings)</span>
+<span id="cb30-41"><a href="#cb30-41" aria-label="37"></a><span class="fu">summary</span>(ufo_sightings)</span>
+<span id="cb30-42"><a href="#cb30-42" aria-label="38"></a><span class="in">```</span></span>
+<span id="cb30-43"><a href="#cb30-43" aria-label="39"></a></span>
+<span id="cb30-44"><a href="#cb30-44" aria-label="40"></a>These functions help me understand the size</span>
+<span id="cb30-45"><a href="#cb30-45" aria-label="41"></a>of the dataset, the available variables,</span>
+<span id="cb30-46"><a href="#cb30-46" aria-label="42"></a>and their general characteristics.</span>
+<span id="cb30-47"><a href="#cb30-47" aria-label="43"></a></span>
+<span id="cb30-48"><a href="#cb30-48" aria-label="44"></a><span class="fu">## 3. Most Common UFO Shapes</span></span>
+<span id="cb30-49"><a href="#cb30-49" aria-label="45"></a></span>
+<span id="cb30-52"><a href="#cb30-52" aria-label="46"></a><span class="in">```{r}</span></span>
+<span id="cb30-53"><a href="#cb30-53" aria-label="47"></a>ufo_sightings <span class="sc">%&gt;%</span></span>
+<span id="cb30-54"><a href="#cb30-54" aria-label="48"></a>  <span class="fu">count</span>(ufo_shape, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb30-55"><a href="#cb30-55" aria-label="49"></a>  <span class="fu">head</span>(<span class="dv">10</span>)</span>
+<span id="cb30-56"><a href="#cb30-56" aria-label="50"></a><span class="in">```</span></span>
+<span id="cb30-57"><a href="#cb30-57" aria-label="51"></a></span>
+<span id="cb30-60"><a href="#cb30-60" aria-label="52"></a><span class="in">```{r}</span></span>
+<span id="cb30-61"><a href="#cb30-61" aria-label="53"></a>ufo_sightings <span class="sc">%&gt;%</span></span>
+<span id="cb30-62"><a href="#cb30-62" aria-label="54"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(ufo_shape)) <span class="sc">%&gt;%</span></span>
+<span id="cb30-63"><a href="#cb30-63" aria-label="55"></a>  <span class="fu">count</span>(ufo_shape, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb30-64"><a href="#cb30-64" aria-label="56"></a>  <span class="fu">head</span>(<span class="dv">10</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb30-65"><a href="#cb30-65" aria-label="57"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(ufo_shape, n), <span class="at">y =</span> n)) <span class="sc">+</span></span>
+<span id="cb30-66"><a href="#cb30-66" aria-label="58"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb30-67"><a href="#cb30-67" aria-label="59"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<span id="cb30-68"><a href="#cb30-68" aria-label="60"></a>  <span class="fu">labs</span>(</span>
+<span id="cb30-69"><a href="#cb30-69" aria-label="61"></a>    <span class="at">title =</span> <span class="st">"10 Most Commonly Reported UFO Shapes"</span>,</span>
+<span id="cb30-70"><a href="#cb30-70" aria-label="62"></a>    <span class="at">x =</span> <span class="st">"UFO Shape"</span>,</span>
+<span id="cb30-71"><a href="#cb30-71" aria-label="63"></a>    <span class="at">y =</span> <span class="st">"Number of Reports"</span></span>
+<span id="cb30-72"><a href="#cb30-72" aria-label="64"></a>  )</span>
+<span id="cb30-73"><a href="#cb30-73" aria-label="65"></a><span class="in">```</span></span>
+<span id="cb30-74"><a href="#cb30-74" aria-label="66"></a></span>
+<span id="cb30-75"><a href="#cb30-75" aria-label="67"></a><span class="fu">### Interpretation</span></span>
+<span id="cb30-76"><a href="#cb30-76" aria-label="68"></a></span>
+<span id="cb30-77"><a href="#cb30-77" aria-label="69"></a>The bar chart shows that "light" is by far the most frequently reported UFO shape, with approximately 16,500 sightings. Triangle and circle are the next most common shapes, each with around 7,500–8,000 reports. In contrast, formation and oval shapes appear less frequently.</span>
+<span id="cb30-78"><a href="#cb30-78" aria-label="70"></a></span>
+<span id="cb30-79"><a href="#cb30-79" aria-label="71"></a>One interesting observation is that many reports involve lights rather than clearly defined physical shapes. This could suggest that people often observe distant or unclear objects rather than objects with recognizable outlines.</span>
+<span id="cb30-80"><a href="#cb30-80" aria-label="72"></a></span>
+<span id="cb30-81"><a href="#cb30-81" aria-label="73"></a><span class="fu">## 4. UFO Sightings by State</span></span>
+<span id="cb30-82"><a href="#cb30-82" aria-label="74"></a></span>
+<span id="cb30-83"><a href="#cb30-83" aria-label="75"></a>First, I will focus on reported sightings</span>
+<span id="cb30-84"><a href="#cb30-84" aria-label="76"></a>from the United States.</span>
+<span id="cb30-85"><a href="#cb30-85" aria-label="77"></a></span>
+<span id="cb30-88"><a href="#cb30-88" aria-label="78"></a><span class="in">```{r}</span></span>
+<span id="cb30-89"><a href="#cb30-89" aria-label="79"></a>us_ufo <span class="ot">&lt;-</span> ufo_sightings <span class="sc">%&gt;%</span></span>
+<span id="cb30-90"><a href="#cb30-90" aria-label="80"></a>  <span class="fu">filter</span>(country <span class="sc">==</span> <span class="st">"us"</span>, <span class="sc">!</span><span class="fu">is.na</span>(state))</span>
+<span id="cb30-91"><a href="#cb30-91" aria-label="81"></a><span class="in">```</span></span>
+<span id="cb30-92"><a href="#cb30-92" aria-label="82"></a></span>
+<span id="cb30-95"><a href="#cb30-95" aria-label="83"></a><span class="in">```{r}</span></span>
+<span id="cb30-96"><a href="#cb30-96" aria-label="84"></a>us_ufo <span class="sc">%&gt;%</span></span>
+<span id="cb30-97"><a href="#cb30-97" aria-label="85"></a>  <span class="fu">count</span>(state, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb30-98"><a href="#cb30-98" aria-label="86"></a>  <span class="fu">head</span>(<span class="dv">10</span>)</span>
+<span id="cb30-99"><a href="#cb30-99" aria-label="87"></a><span class="in">```</span></span>
+<span id="cb30-100"><a href="#cb30-100" aria-label="88"></a></span>
+<span id="cb30-103"><a href="#cb30-103" aria-label="89"></a><span class="in">```{r}</span></span>
+<span id="cb30-104"><a href="#cb30-104" aria-label="90"></a>us_ufo <span class="sc">%&gt;%</span></span>
+<span id="cb30-105"><a href="#cb30-105" aria-label="91"></a>  <span class="fu">count</span>(state, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb30-106"><a href="#cb30-106" aria-label="92"></a>  <span class="fu">head</span>(<span class="dv">10</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb30-107"><a href="#cb30-107" aria-label="93"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(state, n), <span class="at">y =</span> n)) <span class="sc">+</span></span>
+<span id="cb30-108"><a href="#cb30-108" aria-label="94"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"darkgreen"</span>) <span class="sc">+</span></span>
+<span id="cb30-109"><a href="#cb30-109" aria-label="95"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<span id="cb30-110"><a href="#cb30-110" aria-label="96"></a>  <span class="fu">labs</span>(</span>
+<span id="cb30-111"><a href="#cb30-111" aria-label="97"></a>    <span class="at">title =</span> <span class="st">"Top 10 States with UFO Reports"</span>,</span>
+<span id="cb30-112"><a href="#cb30-112" aria-label="98"></a>    <span class="at">x =</span> <span class="st">"State"</span>,</span>
+<span id="cb30-113"><a href="#cb30-113" aria-label="99"></a>    <span class="at">y =</span> <span class="st">"Number of Reports"</span></span>
+<span id="cb30-114"><a href="#cb30-114" aria-label="100"></a>  )</span>
+<span id="cb30-115"><a href="#cb30-115" aria-label="101"></a><span class="in">```</span></span>
+<span id="cb30-116"><a href="#cb30-116" aria-label="102"></a></span>
+<span id="cb30-117"><a href="#cb30-117" aria-label="103"></a><span class="fu">### Interpretation</span></span>
+<span id="cb30-118"><a href="#cb30-118" aria-label="104"></a>The bar chart shows that California has the highest number of reported UFO sightings, with approximately 9,000 reports, nearly twice as many as Washington and Florida. Other states with relatively high numbers of reports include Texas and New York.</span>
+<span id="cb30-119"><a href="#cb30-119" aria-label="105"></a></span>
+<span id="cb30-120"><a href="#cb30-120" aria-label="106"></a>One interesting observation is that the highest numbers of sightings are not limited to the most populated states. For example, Washington reports slightly more sightings than Florida and Texas, despite having a smaller population. This suggests that factors beyond population size, such as geographic location, outdoor activities, or reporting behavior, might influence the number of UFO reports.</span>
+<span id="cb30-121"><a href="#cb30-121" aria-label="107"></a></span>
+<span id="cb30-122"><a href="#cb30-122" aria-label="108"></a>However, because this graph shows total reports rather than reports per capita, we cannot conclude that UFO sightings are more common for an individual living in one state than another.</span>
+<span id="cb30-123"><a href="#cb30-123" aria-label="109"></a></span>
+<span id="cb30-124"><a href="#cb30-124" aria-label="110"></a></span>
+<span id="cb30-125"><a href="#cb30-125" aria-label="111"></a><span class="fu">## 5. How Long Do UFO Encounters Last?</span></span>
+<span id="cb30-126"><a href="#cb30-126" aria-label="112"></a></span>
+<span id="cb30-129"><a href="#cb30-129" aria-label="113"></a><span class="in">```{r}</span></span>
+<span id="cb30-130"><a href="#cb30-130" aria-label="114"></a><span class="fu">summary</span>(us_ufo<span class="sc">$</span>encounter_length)</span>
+<span id="cb30-131"><a href="#cb30-131" aria-label="115"></a><span class="in">```</span></span>
+<span id="cb30-132"><a href="#cb30-132" aria-label="116"></a></span>
+<span id="cb30-135"><a href="#cb30-135" aria-label="117"></a><span class="in">```{r}</span></span>
+<span id="cb30-136"><a href="#cb30-136" aria-label="118"></a>us_ufo <span class="sc">%&gt;%</span></span>
+<span id="cb30-137"><a href="#cb30-137" aria-label="119"></a>  <span class="fu">filter</span>(</span>
+<span id="cb30-138"><a href="#cb30-138" aria-label="120"></a>    <span class="sc">!</span><span class="fu">is.na</span>(encounter_length),</span>
+<span id="cb30-139"><a href="#cb30-139" aria-label="121"></a>    encounter_length <span class="sc">&gt;</span> <span class="dv">0</span>,</span>
+<span id="cb30-140"><a href="#cb30-140" aria-label="122"></a>    encounter_length <span class="sc">&lt;=</span> <span class="dv">600</span></span>
+<span id="cb30-141"><a href="#cb30-141" aria-label="123"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb30-142"><a href="#cb30-142" aria-label="124"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> encounter_length)) <span class="sc">+</span></span>
+<span id="cb30-143"><a href="#cb30-143" aria-label="125"></a>  <span class="fu">geom_histogram</span>(</span>
+<span id="cb30-144"><a href="#cb30-144" aria-label="126"></a>    <span class="at">bins =</span> <span class="dv">30</span>,</span>
+<span id="cb30-145"><a href="#cb30-145" aria-label="127"></a>    <span class="at">fill =</span> <span class="st">"orange"</span>,</span>
+<span id="cb30-146"><a href="#cb30-146" aria-label="128"></a>    <span class="at">color =</span> <span class="st">"white"</span></span>
+<span id="cb30-147"><a href="#cb30-147" aria-label="129"></a>  ) <span class="sc">+</span></span>
+<span id="cb30-148"><a href="#cb30-148" aria-label="130"></a>  <span class="fu">labs</span>(</span>
+<span id="cb30-149"><a href="#cb30-149" aria-label="131"></a>    <span class="at">title =</span> <span class="st">"Duration of Reported UFO Encounters"</span>,</span>
+<span id="cb30-150"><a href="#cb30-150" aria-label="132"></a>    <span class="at">x =</span> <span class="st">"Duration (seconds)"</span>,</span>
+<span id="cb30-151"><a href="#cb30-151" aria-label="133"></a>    <span class="at">y =</span> <span class="st">"Number of Reports"</span></span>
+<span id="cb30-152"><a href="#cb30-152" aria-label="134"></a>  )</span>
+<span id="cb30-153"><a href="#cb30-153" aria-label="135"></a><span class="in">```</span></span>
+<span id="cb30-154"><a href="#cb30-154" aria-label="136"></a></span>
+<span id="cb30-155"><a href="#cb30-155" aria-label="137"></a>This graph focuses on encounters lasting</span>
+<span id="cb30-156"><a href="#cb30-156" aria-label="138"></a>10 minutes or less so shorter encounters</span>
+<span id="cb30-157"><a href="#cb30-157" aria-label="139"></a>are easier to visualize.</span>
+<span id="cb30-158"><a href="#cb30-158" aria-label="140"></a></span>
+<span id="cb30-159"><a href="#cb30-159" aria-label="141"></a><span class="fu">### Interpretation</span></span>
+<span id="cb30-160"><a href="#cb30-160" aria-label="142"></a>The histogram shows that many reported UFO encounters last for relatively short periods. There are noticeable peaks at rounded durations, such as 60, 120, 300, and 600 seconds. This suggests that witnesses may estimate the duration of sightings rather than record exact measurements.</span>
+<span id="cb30-161"><a href="#cb30-161" aria-label="143"></a></span>
+<span id="cb30-162"><a href="#cb30-162" aria-label="144"></a>The distribution is also uneven, with many observations concentrated at shorter durations. Because the graph only includes encounters lasting 600 seconds or less, it does not show the full range of durations in the dataset.</span>
+<span id="cb30-163"><a href="#cb30-163" aria-label="145"></a></span>
+<span id="cb30-164"><a href="#cb30-164" aria-label="146"></a>#6. How long is a typical reported encounter for each UFO shape?</span>
+<span id="cb30-165"><a href="#cb30-165" aria-label="147"></a></span>
+<span id="cb30-168"><a href="#cb30-168" aria-label="148"></a><span class="in">```{r}</span></span>
+<span id="cb30-169"><a href="#cb30-169" aria-label="149"></a>shape_duration <span class="ot">&lt;-</span> us_ufo <span class="sc">%&gt;%</span></span>
+<span id="cb30-170"><a href="#cb30-170" aria-label="150"></a>  <span class="fu">filter</span>(</span>
+<span id="cb30-171"><a href="#cb30-171" aria-label="151"></a>    <span class="sc">!</span><span class="fu">is.na</span>(ufo_shape),</span>
+<span id="cb30-172"><a href="#cb30-172" aria-label="152"></a>    <span class="sc">!</span><span class="fu">is.na</span>(encounter_length),</span>
+<span id="cb30-173"><a href="#cb30-173" aria-label="153"></a>    encounter_length <span class="sc">&gt;</span> <span class="dv">0</span></span>
+<span id="cb30-174"><a href="#cb30-174" aria-label="154"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb30-175"><a href="#cb30-175" aria-label="155"></a>  <span class="fu">group_by</span>(ufo_shape) <span class="sc">%&gt;%</span></span>
+<span id="cb30-176"><a href="#cb30-176" aria-label="156"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb30-177"><a href="#cb30-177" aria-label="157"></a>    <span class="at">reports =</span> <span class="fu">n</span>(),</span>
+<span id="cb30-178"><a href="#cb30-178" aria-label="158"></a>    <span class="at">median_minutes =</span> <span class="fu">median</span>(encounter_length) <span class="sc">/</span> <span class="dv">60</span>,</span>
+<span id="cb30-179"><a href="#cb30-179" aria-label="159"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb30-180"><a href="#cb30-180" aria-label="160"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb30-181"><a href="#cb30-181" aria-label="161"></a>  <span class="fu">filter</span>(reports <span class="sc">&gt;=</span> <span class="dv">100</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb30-182"><a href="#cb30-182" aria-label="162"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(reports)) <span class="sc">%&gt;%</span></span>
+<span id="cb30-183"><a href="#cb30-183" aria-label="163"></a>  <span class="fu">head</span>(<span class="dv">10</span>)</span>
+<span id="cb30-184"><a href="#cb30-184" aria-label="164"></a></span>
+<span id="cb30-185"><a href="#cb30-185" aria-label="165"></a>shape_duration</span>
+<span id="cb30-186"><a href="#cb30-186" aria-label="166"></a></span>
+<span id="cb30-187"><a href="#cb30-187" aria-label="167"></a><span class="in">```</span></span>
+<span id="cb30-190"><a href="#cb30-190" aria-label="168"></a><span class="in">```{r}</span></span>
+<span id="cb30-191"><a href="#cb30-191" aria-label="169"></a><span class="fu">ggplot</span>(shape_duration,</span>
+<span id="cb30-192"><a href="#cb30-192" aria-label="170"></a>       <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(ufo_shape, median_minutes),</span>
+<span id="cb30-193"><a href="#cb30-193" aria-label="171"></a>           <span class="at">y =</span> median_minutes)) <span class="sc">+</span></span>
+<span id="cb30-194"><a href="#cb30-194" aria-label="172"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"purple"</span>) <span class="sc">+</span></span>
+<span id="cb30-195"><a href="#cb30-195" aria-label="173"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<span id="cb30-196"><a href="#cb30-196" aria-label="174"></a>  <span class="fu">labs</span>(</span>
+<span id="cb30-197"><a href="#cb30-197" aria-label="175"></a>    <span class="at">title =</span> <span class="st">"Typical UFO Encounter Duration by Shape"</span>,</span>
+<span id="cb30-198"><a href="#cb30-198" aria-label="176"></a>    <span class="at">x =</span> <span class="st">"UFO Shape"</span>,</span>
+<span id="cb30-199"><a href="#cb30-199" aria-label="177"></a>    <span class="at">y =</span> <span class="st">"Median Duration (Minutes)"</span></span>
+<span id="cb30-200"><a href="#cb30-200" aria-label="178"></a>  ) <span class="sc">+</span></span>
+<span id="cb30-201"><a href="#cb30-201" aria-label="179"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb30-202"><a href="#cb30-202" aria-label="180"></a></span>
+<span id="cb30-203"><a href="#cb30-203" aria-label="181"></a><span class="in">```</span></span>
+<span id="cb30-204"><a href="#cb30-204" aria-label="182"></a></span>
+<span id="cb30-205"><a href="#cb30-205" aria-label="183"></a><span class="fu">## 6. How Does the Geography of UFO Sightings Change Over Time?</span></span>
+<span id="cb30-206"><a href="#cb30-206" aria-label="184"></a></span>
+<span id="cb30-207"><a href="#cb30-207" aria-label="185"></a>Run this once in the Console first (not in the file):</span>
+<span id="cb30-208"><a href="#cb30-208" aria-label="186"></a>install.packages(c("gganimate", "gifski", "maps", "lubridate", "tidyr"))</span>
+<span id="cb30-209"><a href="#cb30-209" aria-label="187"></a></span>
+<span id="cb30-212"><a href="#cb30-212" aria-label="188"></a><span class="in">```{r}</span></span>
+<span id="cb30-213"><a href="#cb30-213" aria-label="189"></a><span class="fu">library</span>(lubridate)</span>
+<span id="cb30-214"><a href="#cb30-214" aria-label="190"></a><span class="fu">library</span>(tidyr)</span>
+<span id="cb30-215"><a href="#cb30-215" aria-label="191"></a><span class="fu">library</span>(gganimate)</span>
+<span id="cb30-216"><a href="#cb30-216" aria-label="192"></a></span>
+<span id="cb30-217"><a href="#cb30-217" aria-label="193"></a><span class="co"># add a year and a time period to each US sighting,</span></span>
+<span id="cb30-218"><a href="#cb30-218" aria-label="194"></a><span class="co"># and turn state codes ("tx") into map names ("texas")</span></span>
+<span id="cb30-219"><a href="#cb30-219" aria-label="195"></a>us_ufo_time <span class="ot">&lt;-</span> us_ufo <span class="sc">%&gt;%</span></span>
+<span id="cb30-220"><a href="#cb30-220" aria-label="196"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb30-221"><a href="#cb30-221" aria-label="197"></a>    <span class="at">year =</span> <span class="fu">year</span>(<span class="fu">mdy_hm</span>(date_time)),</span>
+<span id="cb30-222"><a href="#cb30-222" aria-label="198"></a>    <span class="at">period =</span> <span class="fu">case_when</span>(</span>
+<span id="cb30-223"><a href="#cb30-223" aria-label="199"></a>      year <span class="sc">&lt;</span> <span class="dv">1970</span> <span class="sc">~</span> <span class="st">"Before 1970"</span>,</span>
+<span id="cb30-224"><a href="#cb30-224" aria-label="200"></a>      year <span class="sc">&lt;</span> <span class="dv">1980</span> <span class="sc">~</span> <span class="st">"1970s"</span>,</span>
+<span id="cb30-225"><a href="#cb30-225" aria-label="201"></a>      year <span class="sc">&lt;</span> <span class="dv">1990</span> <span class="sc">~</span> <span class="st">"1980s"</span>,</span>
+<span id="cb30-226"><a href="#cb30-226" aria-label="202"></a>      year <span class="sc">&lt;</span> <span class="dv">2000</span> <span class="sc">~</span> <span class="st">"1990s"</span>,</span>
+<span id="cb30-227"><a href="#cb30-227" aria-label="203"></a>      year <span class="sc">&lt;</span> <span class="dv">2010</span> <span class="sc">~</span> <span class="st">"2000s"</span>,</span>
+<span id="cb30-228"><a href="#cb30-228" aria-label="204"></a>      <span class="cn">TRUE</span>        <span class="sc">~</span> <span class="st">"2010-2014"</span></span>
+<span id="cb30-229"><a href="#cb30-229" aria-label="205"></a>    ),</span>
+<span id="cb30-230"><a href="#cb30-230" aria-label="206"></a>    <span class="at">period =</span> <span class="fu">factor</span>(period, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Before 1970"</span>, <span class="st">"1970s"</span>, <span class="st">"1980s"</span>,</span>
+<span id="cb30-231"><a href="#cb30-231" aria-label="207"></a>                                       <span class="st">"1990s"</span>, <span class="st">"2000s"</span>, <span class="st">"2010-2014"</span>)),</span>
+<span id="cb30-232"><a href="#cb30-232" aria-label="208"></a>    <span class="at">region =</span> <span class="fu">tolower</span>(state.name[<span class="fu">match</span>(<span class="fu">toupper</span>(state), state.abb)])</span>
+<span id="cb30-233"><a href="#cb30-233" aria-label="209"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb30-234"><a href="#cb30-234" aria-label="210"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(year), <span class="sc">!</span><span class="fu">is.na</span>(region))</span>
+<span id="cb30-235"><a href="#cb30-235" aria-label="211"></a></span>
+<span id="cb30-236"><a href="#cb30-236" aria-label="212"></a><span class="co"># each state's share (%) of all US sightings in each period</span></span>
+<span id="cb30-237"><a href="#cb30-237" aria-label="213"></a>state_share <span class="ot">&lt;-</span> us_ufo_time <span class="sc">%&gt;%</span></span>
+<span id="cb30-238"><a href="#cb30-238" aria-label="214"></a>  <span class="fu">count</span>(period, region) <span class="sc">%&gt;%</span></span>
+<span id="cb30-239"><a href="#cb30-239" aria-label="215"></a>  <span class="fu">complete</span>(period, region, <span class="at">fill =</span> <span class="fu">list</span>(<span class="at">n =</span> <span class="dv">0</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb30-240"><a href="#cb30-240" aria-label="216"></a>  <span class="fu">group_by</span>(period) <span class="sc">%&gt;%</span></span>
+<span id="cb30-241"><a href="#cb30-241" aria-label="217"></a>  <span class="fu">mutate</span>(<span class="at">pct =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">%&gt;%</span></span>
+<span id="cb30-242"><a href="#cb30-242" aria-label="218"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb30-243"><a href="#cb30-243" aria-label="219"></a><span class="in">```</span></span>
+<span id="cb30-244"><a href="#cb30-244" aria-label="220"></a></span>
+<span id="cb30-247"><a href="#cb30-247" aria-label="221"></a><span class="in">```{r}</span></span>
+<span id="cb30-248"><a href="#cb30-248" aria-label="222"></a><span class="co"># top 5 states in each period</span></span>
+<span id="cb30-249"><a href="#cb30-249" aria-label="223"></a>state_share <span class="sc">%&gt;%</span></span>
+<span id="cb30-250"><a href="#cb30-250" aria-label="224"></a>  <span class="fu">group_by</span>(period) <span class="sc">%&gt;%</span></span>
+<span id="cb30-251"><a href="#cb30-251" aria-label="225"></a>  <span class="fu">slice_max</span>(pct, <span class="at">n =</span> <span class="dv">5</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb30-252"><a href="#cb30-252" aria-label="226"></a>  <span class="fu">mutate</span>(<span class="at">pct =</span> <span class="fu">round</span>(pct, <span class="dv">1</span>))</span>
+<span id="cb30-253"><a href="#cb30-253" aria-label="227"></a><span class="in">```</span></span>
+<span id="cb30-254"><a href="#cb30-254" aria-label="228"></a></span>
+<span id="cb30-255"><a href="#cb30-255" aria-label="229"></a><span class="fu"># add a year and a time period to each US sighting,</span></span>
+<span id="cb30-256"><a href="#cb30-256" aria-label="230"></a><span class="fu"># and turn state codes ("tx") into map names ("texas")</span></span>
+<span id="cb30-257"><a href="#cb30-257" aria-label="231"></a></span>
+<span id="cb30-260"><a href="#cb30-260" aria-label="232"></a><span class="in">```{r}</span></span>
+<span id="cb30-261"><a href="#cb30-261" aria-label="233"></a>us_ufo_time <span class="ot">&lt;-</span> us_ufo <span class="sc">%&gt;%</span></span>
+<span id="cb30-262"><a href="#cb30-262" aria-label="234"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb30-263"><a href="#cb30-263" aria-label="235"></a>    <span class="at">year =</span> <span class="fu">year</span>(<span class="fu">mdy_hm</span>(date_time)),</span>
+<span id="cb30-264"><a href="#cb30-264" aria-label="236"></a>    <span class="at">period =</span> <span class="fu">case_when</span>(</span>
+<span id="cb30-265"><a href="#cb30-265" aria-label="237"></a>      year <span class="sc">&lt;</span> <span class="dv">1970</span> <span class="sc">~</span> <span class="st">"Before 1970"</span>,</span>
+<span id="cb30-266"><a href="#cb30-266" aria-label="238"></a>      year <span class="sc">&lt;</span> <span class="dv">1980</span> <span class="sc">~</span> <span class="st">"1970s"</span>,</span>
+<span id="cb30-267"><a href="#cb30-267" aria-label="239"></a>      year <span class="sc">&lt;</span> <span class="dv">1990</span> <span class="sc">~</span> <span class="st">"1980s"</span>,</span>
+<span id="cb30-268"><a href="#cb30-268" aria-label="240"></a>      year <span class="sc">&lt;</span> <span class="dv">2000</span> <span class="sc">~</span> <span class="st">"1990s"</span>,</span>
+<span id="cb30-269"><a href="#cb30-269" aria-label="241"></a>      year <span class="sc">&lt;</span> <span class="dv">2010</span> <span class="sc">~</span> <span class="st">"2000s"</span>,</span>
+<span id="cb30-270"><a href="#cb30-270" aria-label="242"></a>      <span class="cn">TRUE</span>        <span class="sc">~</span> <span class="st">"2010-2014"</span></span>
+<span id="cb30-271"><a href="#cb30-271" aria-label="243"></a>    ),</span>
+<span id="cb30-272"><a href="#cb30-272" aria-label="244"></a>    <span class="at">period =</span> <span class="fu">factor</span>(period, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Before 1970"</span>, <span class="st">"1970s"</span>, <span class="st">"1980s"</span>,</span>
+<span id="cb30-273"><a href="#cb30-273" aria-label="245"></a>                                       <span class="st">"1990s"</span>, <span class="st">"2000s"</span>, <span class="st">"2010-2014"</span>)),</span>
+<span id="cb30-274"><a href="#cb30-274" aria-label="246"></a>    <span class="at">region =</span> <span class="fu">tolower</span>(state.name[<span class="fu">match</span>(<span class="fu">toupper</span>(state), state.abb)])</span>
+<span id="cb30-275"><a href="#cb30-275" aria-label="247"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb30-276"><a href="#cb30-276" aria-label="248"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(year), <span class="sc">!</span><span class="fu">is.na</span>(region))</span>
+<span id="cb30-277"><a href="#cb30-277" aria-label="249"></a><span class="in">```</span></span>
+<span id="cb30-278"><a href="#cb30-278" aria-label="250"></a></span>
+<span id="cb30-279"><a href="#cb30-279" aria-label="251"></a></span>
+<span id="cb30-280"><a href="#cb30-280" aria-label="252"></a><span class="fu"># each state's share (%) of all US sightings in each period</span></span>
+<span id="cb30-281"><a href="#cb30-281" aria-label="253"></a></span>
+<span id="cb30-284"><a href="#cb30-284" aria-label="254"></a><span class="in">```{r}</span></span>
+<span id="cb30-285"><a href="#cb30-285" aria-label="255"></a>state_share <span class="ot">&lt;-</span> us_ufo_time <span class="sc">%&gt;%</span></span>
+<span id="cb30-286"><a href="#cb30-286" aria-label="256"></a>  <span class="fu">count</span>(period, region) <span class="sc">%&gt;%</span></span>
+<span id="cb30-287"><a href="#cb30-287" aria-label="257"></a>  <span class="fu">complete</span>(period, region, <span class="at">fill =</span> <span class="fu">list</span>(<span class="at">n =</span> <span class="dv">0</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb30-288"><a href="#cb30-288" aria-label="258"></a>  <span class="fu">group_by</span>(period) <span class="sc">%&gt;%</span></span>
+<span id="cb30-289"><a href="#cb30-289" aria-label="259"></a>  <span class="fu">mutate</span>(<span class="at">pct =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">%&gt;%</span></span>
+<span id="cb30-290"><a href="#cb30-290" aria-label="260"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb30-291"><a href="#cb30-291" aria-label="261"></a><span class="in">```</span></span>
+<span id="cb30-292"><a href="#cb30-292" aria-label="262"></a></span>
+<span id="cb30-293"><a href="#cb30-293" aria-label="263"></a></span>
+<span id="cb30-296"><a href="#cb30-296" aria-label="264"></a><span class="in">```{r}</span></span>
+<span id="cb30-297"><a href="#cb30-297" aria-label="265"></a><span class="co"># top 5 states in each period</span></span>
+<span id="cb30-298"><a href="#cb30-298" aria-label="266"></a>state_share <span class="sc">%&gt;%</span></span>
+<span id="cb30-299"><a href="#cb30-299" aria-label="267"></a>  <span class="fu">group_by</span>(period) <span class="sc">%&gt;%</span></span>
+<span id="cb30-300"><a href="#cb30-300" aria-label="268"></a>  <span class="fu">slice_max</span>(pct, <span class="at">n =</span> <span class="dv">5</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb30-301"><a href="#cb30-301" aria-label="269"></a>  <span class="fu">mutate</span>(<span class="at">pct =</span> <span class="fu">round</span>(pct, <span class="dv">1</span>))</span>
+<span id="cb30-302"><a href="#cb30-302" aria-label="270"></a><span class="in">```</span></span>
+<span id="cb30-303"><a href="#cb30-303" aria-label="271"></a></span>
+<span id="cb30-306"><a href="#cb30-306" aria-label="272"></a><span class="in">```{r}</span></span>
+<span id="cb30-307"><a href="#cb30-307" aria-label="273"></a><span class="co"># state outlines saved as a plain data file (no maps package needed)</span></span>
+<span id="cb30-308"><a href="#cb30-308" aria-label="274"></a>us_states <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"../data/us_states.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb30-309"><a href="#cb30-309" aria-label="275"></a></span>
+<span id="cb30-310"><a href="#cb30-310" aria-label="276"></a><span class="co"># US sightings from 1990 on, lower 48 states only</span></span>
+<span id="cb30-311"><a href="#cb30-311" aria-label="277"></a>ufo_points <span class="ot">&lt;-</span> us_ufo <span class="sc">%&gt;%</span></span>
+<span id="cb30-312"><a href="#cb30-312" aria-label="278"></a>  <span class="fu">mutate</span>(<span class="at">year =</span> <span class="fu">year</span>(<span class="fu">mdy_hm</span>(date_time))) <span class="sc">%&gt;%</span></span>
+<span id="cb30-313"><a href="#cb30-313" aria-label="279"></a>  <span class="fu">filter</span>(year <span class="sc">&gt;=</span> <span class="dv">1990</span>,</span>
+<span id="cb30-314"><a href="#cb30-314" aria-label="280"></a>         <span class="fu">between</span>(longitude, <span class="sc">-</span><span class="dv">125</span>, <span class="sc">-</span><span class="dv">66</span>),</span>
+<span id="cb30-315"><a href="#cb30-315" aria-label="281"></a>         <span class="fu">between</span>(latitude, <span class="dv">24</span>, <span class="dv">50</span>))</span>
+<span id="cb30-316"><a href="#cb30-316" aria-label="282"></a></span>
+<span id="cb30-317"><a href="#cb30-317" aria-label="283"></a>ufo_anim <span class="ot">&lt;-</span> <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb30-318"><a href="#cb30-318" aria-label="284"></a>  <span class="fu">geom_polygon</span>(<span class="at">data =</span> us_states, <span class="fu">aes</span>(<span class="at">x =</span> long, <span class="at">y =</span> lat, <span class="at">group =</span> group),</span>
+<span id="cb30-319"><a href="#cb30-319" aria-label="285"></a>               <span class="at">fill =</span> <span class="st">"gray92"</span>, <span class="at">color =</span> <span class="st">"gray60"</span>, <span class="at">linewidth =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
+<span id="cb30-320"><a href="#cb30-320" aria-label="286"></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> ufo_points, <span class="fu">aes</span>(<span class="at">x =</span> longitude, <span class="at">y =</span> latitude),</span>
+<span id="cb30-321"><a href="#cb30-321" aria-label="287"></a>             <span class="at">color =</span> <span class="st">"#E4572E"</span>, <span class="at">size =</span> <span class="fl">0.7</span>, <span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
+<span id="cb30-322"><a href="#cb30-322" aria-label="288"></a>  <span class="fu">coord_quickmap</span>() <span class="sc">+</span></span>
+<span id="cb30-323"><a href="#cb30-323" aria-label="289"></a>  <span class="fu">labs</span>(</span>
+<span id="cb30-324"><a href="#cb30-324" aria-label="290"></a>    <span class="at">title =</span> <span class="st">"UFO sightings in {current_frame}"</span>,</span>
+<span id="cb30-325"><a href="#cb30-325" aria-label="291"></a>    <span class="at">subtitle =</span> <span class="st">"Each dot is one reported sighting"</span>,</span>
+<span id="cb30-326"><a href="#cb30-326" aria-label="292"></a>    <span class="at">caption =</span> <span class="st">"Data: NUFORC via TidyTuesday"</span></span>
+<span id="cb30-327"><a href="#cb30-327" aria-label="293"></a>  ) <span class="sc">+</span></span>
+<span id="cb30-328"><a href="#cb30-328" aria-label="294"></a>  <span class="fu">theme_void</span>() <span class="sc">+</span></span>
+<span id="cb30-329"><a href="#cb30-329" aria-label="295"></a>  <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">18</span>, <span class="at">face =</span> <span class="st">"bold"</span>),</span>
+<span id="cb30-330"><a href="#cb30-330" aria-label="296"></a>        <span class="at">plot.background =</span> <span class="fu">element_rect</span>(<span class="at">fill =</span> <span class="st">"white"</span>, <span class="at">color =</span> <span class="cn">NA</span>)) <span class="sc">+</span></span>
+<span id="cb30-331"><a href="#cb30-331" aria-label="297"></a>  <span class="fu">transition_manual</span>(year)</span>
+<span id="cb30-332"><a href="#cb30-332" aria-label="298"></a></span>
+<span id="cb30-333"><a href="#cb30-333" aria-label="299"></a><span class="fu">animate</span>(</span>
+<span id="cb30-334"><a href="#cb30-334" aria-label="300"></a>  ufo_anim,</span>
+<span id="cb30-335"><a href="#cb30-335" aria-label="301"></a>  <span class="at">fps =</span> <span class="dv">4</span>,</span>
+<span id="cb30-336"><a href="#cb30-336" aria-label="302"></a>  <span class="at">width =</span> <span class="dv">800</span>,</span>
+<span id="cb30-337"><a href="#cb30-337" aria-label="303"></a>  <span class="at">height =</span> <span class="dv">500</span>,</span>
+<span id="cb30-338"><a href="#cb30-338" aria-label="304"></a>  <span class="at">units =</span> <span class="st">"px"</span>,</span>
+<span id="cb30-339"><a href="#cb30-339" aria-label="305"></a>  <span class="at">res =</span> <span class="dv">96</span></span>
+<span id="cb30-340"><a href="#cb30-340" aria-label="306"></a>)</span>
+<span id="cb30-341"><a href="#cb30-341" aria-label="307"></a></span>
+<span id="cb30-342"><a href="#cb30-342" aria-label="308"></a><span class="in">```</span></span>
+<span id="cb30-343"><a href="#cb30-343" aria-label="309"></a></span>
+<span id="cb30-344"><a href="#cb30-344" aria-label="310"></a></span>
+<span id="cb30-345"><a href="#cb30-345" aria-label="311"></a></span>
+<span id="cb30-346"><a href="#cb30-346" aria-label="312"></a></span>
+<span id="cb30-347"><a href="#cb30-347" aria-label="313"></a><span class="fu"># Interpretation</span></span>
+<span id="cb30-348"><a href="#cb30-348" aria-label="314"></a></span>
+<span id="cb30-349"><a href="#cb30-349" aria-label="315"></a></span>
+<span id="cb30-350"><a href="#cb30-350" aria-label="316"></a></span>
+<span id="cb30-351"><a href="#cb30-351" aria-label="317"></a>The bar chart shows that most reported UFO shapes have a similar median encounter duration of approximately 3 minutes. However, disk-shaped UFOs have the longest median duration at 4 minutes, while fireballs have the shortest at 2 minutes.</span>
+<span id="cb30-352"><a href="#cb30-352" aria-label="318"></a></span>
+<span id="cb30-353"><a href="#cb30-353" aria-label="319"></a>Interestingly, although lights are the most frequently reported UFO shape, they do not have the longest encounter duration. This suggests that the frequency of a reported shape does not necessarily correspond to how long the encounter lasts. Overall, the differences in median duration are relatively small, although certain shapes appear to be associated with slightly longer sightings.</span>
+<span id="cb30-354"><a href="#cb30-354" aria-label="320"></a></span>
+<span id="cb30-355"><a href="#cb30-355" aria-label="321"></a></span>
+<span id="cb30-356"><a href="#cb30-356" aria-label="322"></a><span class="fu">### Conclusion</span></span>
+<span id="cb30-357"><a href="#cb30-357" aria-label="323"></a></span>
+<span id="cb30-358"><a href="#cb30-358" aria-label="324"></a>The results show that California has the highest number of reported UFO sightings, while lights are the most commonly reported UFO shape. Most encounters are relatively short, although reported durations vary. When comparing UFO shapes, most categories have a median duration of approximately 3 minutes, while disk-shaped UFOs tend to have slightly longer encounters and fireballs have shorter ones.</span>
+<span id="cb30-359"><a href="#cb30-359" aria-label="325"></a></span>
+<span id="cb30-360"><a href="#cb30-360" aria-label="326"></a>Overall, these findings suggest that reported UFO sightings vary by location and shape, but differences in encounter duration between shapes are relatively modest. However, because these sightings are self-reported, factors such as population size, observation conditions, and differences in how witnesses describe their experiences may influence the results. Further research could explore whether population density, light pollution, or geographic characteristics help explain these patterns.</span>
+<span id="cb30-361"><a href="#cb30-361" aria-label="327"></a></span>
+<span id="cb30-362"><a href="#cb30-362" aria-label="328"></a></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

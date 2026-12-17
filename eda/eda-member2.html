@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>T.K. – Project Title</title>
+<title>T.K. – UFO Sightings</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -70,7 +70,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../eda/eda-member3.html" rel="next">
+<link href="../appx/proposal.html" rel="next">
 <link href="../eda/eda-member1.html" rel="prev">
 <script src="../site_libs/cookie-consent/cookie-consent.js"></script>
 <link href="../site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
@@ -329,7 +329,7 @@ cookieconsent.run({
       <img src="../assets/sidebar-logo.png" alt="Random negative space illustration" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
       </a>
     <div class="sidebar-title mb-0 py-0">
-      <a href="../">Team Name</a> 
+      <a href="../">UFO Sightings</a> 
         <div class="sidebar-tools-main">
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
   <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
@@ -369,11 +369,6 @@ cookieconsent.run({
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../eda/eda-member2.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">T.K.</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../eda/eda-member3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Member 3 First Name &amp; Last Name Initial</span></a>
   </div>
 </li>
       </ul>
@@ -445,13 +440,13 @@ cookieconsent.run({
 </header>
 
 
-<p>First, I will upload the data:</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a>ufo_sightings <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">"https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2019/2019-06-25/ufo_sightings.csv"</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a><span class="fu">head</span>(ufo_sightings)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="co">#First, uploading the data and taking a look at it.</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a>ufo_sightings <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">"https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2019/2019-06-25/ufo_sightings.csv"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-label="4"></a><span class="fu">head</span>(ufo_sightings)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 6 × 11
@@ -471,111 +466,32 @@ cookieconsent.run({
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-label="2"></a><span class="fu">library</span>(lubridate)</span>
-<span id="cb3-3"><a href="#cb3-3" aria-label="3"></a></span>
-<span id="cb3-4"><a href="#cb3-4" aria-label="4"></a>ufo <span class="ot">&lt;-</span> ufo_sightings <span class="sc">|&gt;</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-label="5"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb3-6"><a href="#cb3-6" aria-label="6"></a>    <span class="at">date_time       =</span> <span class="fu">mdy_hm</span>(date_time),</span>
-<span id="cb3-7"><a href="#cb3-7" aria-label="7"></a>    <span class="at">date_documented =</span> <span class="fu">mdy</span>(date_documented),</span>
-<span id="cb3-8"><a href="#cb3-8" aria-label="8"></a>    <span class="at">year            =</span> <span class="fu">year</span>(date_time),</span>
-<span id="cb3-9"><a href="#cb3-9" aria-label="9"></a>    <span class="at">month           =</span> <span class="fu">month</span>(date_time, <span class="at">label =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb3-10"><a href="#cb3-10" aria-label="10"></a>    <span class="at">hour            =</span> <span class="fu">hour</span>(date_time),</span>
-<span id="cb3-11"><a href="#cb3-11" aria-label="11"></a>    <span class="at">report_lag_days =</span> <span class="fu">as.numeric</span>(date_documented <span class="sc">-</span> <span class="fu">as_date</span>(date_time))</span>
-<span id="cb3-12"><a href="#cb3-12" aria-label="12"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a><span class="co">#Then, uploading the necessary packages</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-label="2"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-label="3"></a><span class="fu">library</span>(lubridate)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-label="4"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-label="5"></a><span class="co">#I had to change the format of some of the variables in the data set so we can analyze them. Below, I changed the variables so they are read as dates and not as text.</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-label="6"></a>ufo <span class="ot">&lt;-</span> ufo_sightings <span class="sc">|&gt;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-label="7"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb3-8"><a href="#cb3-8" aria-label="8"></a>    <span class="at">date_time       =</span> <span class="fu">mdy_hm</span>(date_time),</span>
+<span id="cb3-9"><a href="#cb3-9" aria-label="9"></a>    <span class="at">date_documented =</span> <span class="fu">mdy</span>(date_documented),</span>
+<span id="cb3-10"><a href="#cb3-10" aria-label="10"></a>    <span class="at">year            =</span> <span class="fu">year</span>(date_time),</span>
+<span id="cb3-11"><a href="#cb3-11" aria-label="11"></a>    <span class="at">month           =</span> <span class="fu">month</span>(date_time, <span class="at">label =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb3-12"><a href="#cb3-12" aria-label="12"></a>    <span class="at">hour            =</span> <span class="fu">hour</span>(date_time),</span>
+<span id="cb3-13"><a href="#cb3-13" aria-label="13"></a>    <span class="at">report_lag_days =</span> <span class="fu">as.numeric</span>(date_documented <span class="sc">-</span> <span class="fu">as_date</span>(date_time))</span>
+<span id="cb3-14"><a href="#cb3-14" aria-label="14"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<blockquote class="blockquote">
-<p>This chode chunck is good to read the dates as dates and not as text</p>
-</blockquote>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a><span class="co"># To study the shape of the UFO</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-label="2"></a>ufo <span class="sc">|&gt;</span> <span class="fu">count</span>(country, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 2
-  country     n
-  &lt;chr&gt;   &lt;int&gt;
-1 us      65114
-2 &lt;NA&gt;     9670
-3 ca       3000
-4 gb       1905
-5 au        538
-6 de        105</code></pre>
-</div>
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a>ufo <span class="sc">|&gt;</span> <span class="fu">count</span>(ufo_shape, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span> <span class="fu">print</span>(<span class="at">n =</span> <span class="dv">30</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 30 × 2
-   ufo_shape     n
-   &lt;chr&gt;     &lt;int&gt;
- 1 light     16565
- 2 triangle   7865
- 3 circle     7608
- 4 fireball   6208
- 5 other      5649
- 6 unknown    5584
- 7 sphere     5387
- 8 disk       5213
- 9 oval       3733
-10 formation  2457
-11 cigar      2057
-12 changing   1962
-13 &lt;NA&gt;       1932
-14 flash      1328
-15 rectangle  1297
-16 cylinder   1283
-17 diamond    1178
-18 chevron     952
-19 egg         759
-20 teardrop    750
-21 cone        316
-22 cross       233
-23 delta         7
-24 crescent      2
-25 round         2
-26 changed       1
-27 dome          1
-28 flare         1
-29 hexagon       1
-30 pyramid       1</code></pre>
-</div>
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a>ufo <span class="sc">|&gt;</span> <span class="fu">count</span>(state, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span> <span class="fu">head</span>(<span class="dv">15</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 15 × 2
-   state     n
-   &lt;chr&gt; &lt;int&gt;
- 1 ca     9655
- 2 &lt;NA&gt;   5797
- 3 wa     4268
- 4 fl     4200
- 5 tx     3677
- 6 ny     3219
- 7 az     2689
- 8 il     2645
- 9 pa     2582
-10 oh     2425
-11 mi     2071
-12 nc     1869
-13 or     1845
-14 on     1584
-15 mo     1576</code></pre>
-</div>
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a>ufo <span class="sc">|&gt;</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-label="2"></a>  <span class="fu">count</span>(ufo_shape) <span class="sc">|&gt;</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-label="3"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(ufo_shape)) <span class="sc">|&gt;</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-label="4"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(n, <span class="fu">fct_reorder</span>(ufo_shape, n))) <span class="sc">+</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-label="5"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-label="6"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Sightings"</span>, <span class="at">y =</span> <span class="cn">NULL</span>, <span class="at">title =</span> <span class="st">"Reported UFO shapes"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-2"><a href="#cb4-2" aria-label="2"></a>ufo <span class="sc">|&gt;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-label="3"></a>  <span class="fu">count</span>(ufo_shape) <span class="sc">|&gt;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-label="4"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(ufo_shape)) <span class="sc">|&gt;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-label="5"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(n, <span class="fu">fct_reorder</span>(ufo_shape, n))) <span class="sc">+</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-label="6"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-label="7"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Sightings"</span>, <span class="at">y =</span> <span class="cn">NULL</span>, <span class="at">title =</span> <span class="st">"Reported UFO shapes"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -591,15 +507,15 @@ cookieconsent.run({
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-label="1"></a><span class="co"># To study when the uFOs happen most often:</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-label="2"></a></span>
-<span id="cb11-3"><a href="#cb11-3" aria-label="3"></a><span class="co"># Over the years</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-label="4"></a>ufo <span class="sc">|&gt;</span></span>
-<span id="cb11-5"><a href="#cb11-5" aria-label="5"></a>  <span class="fu">filter</span>(year <span class="sc">&gt;=</span> <span class="dv">1990</span>) <span class="sc">|&gt;</span></span>
-<span id="cb11-6"><a href="#cb11-6" aria-label="6"></a>  <span class="fu">count</span>(year) <span class="sc">|&gt;</span></span>
-<span id="cb11-7"><a href="#cb11-7" aria-label="7"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(year, n)) <span class="sc">+</span></span>
-<span id="cb11-8"><a href="#cb11-8" aria-label="8"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb11-9"><a href="#cb11-9" aria-label="9"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Sightings per year"</span>, <span class="at">y =</span> <span class="st">"Sightings"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a><span class="co"># To study when the uFOs happen most often:</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-label="3"></a><span class="co"># Over the years</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-label="4"></a>ufo <span class="sc">|&gt;</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-label="5"></a>  <span class="fu">filter</span>(year <span class="sc">&gt;=</span> <span class="dv">1990</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-label="6"></a>  <span class="fu">count</span>(year) <span class="sc">|&gt;</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-label="7"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(year, n)) <span class="sc">+</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-label="8"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-label="9"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Sightings per year"</span>, <span class="at">y =</span> <span class="st">"Sightings"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -610,9 +526,9 @@ cookieconsent.run({
 </div>
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-label="1"></a><span class="co"># By month and hour</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-label="2"></a>ufo <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(month)) <span class="sc">|&gt;</span> <span class="fu">count</span>(month) <span class="sc">|&gt;</span></span>
-<span id="cb12-3"><a href="#cb12-3" aria-label="3"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(month, n)) <span class="sc">+</span> <span class="fu">geom_col</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a><span class="co"># By month and hour</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a>ufo <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(month)) <span class="sc">|&gt;</span> <span class="fu">count</span>(month) <span class="sc">|&gt;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-label="3"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(month, n)) <span class="sc">+</span> <span class="fu">geom_col</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -623,8 +539,8 @@ cookieconsent.run({
 </div>
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-label="1"></a>ufo <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(hour)) <span class="sc">|&gt;</span> <span class="fu">count</span>(hour) <span class="sc">|&gt;</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-label="2"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(hour, n)) <span class="sc">+</span> <span class="fu">geom_col</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a>ufo <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(hour)) <span class="sc">|&gt;</span> <span class="fu">count</span>(hour) <span class="sc">|&gt;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-label="2"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(hour, n)) <span class="sc">+</span> <span class="fu">geom_col</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -640,13 +556,13 @@ cookieconsent.run({
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-label="1"></a><span class="co"># To study the length of the encounter with the UFO</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-label="2"></a>ufo <span class="sc">|&gt;</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-label="3"></a>  <span class="fu">filter</span>(encounter_length <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
-<span id="cb14-4"><a href="#cb14-4" aria-label="4"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(encounter_length)) <span class="sc">+</span></span>
-<span id="cb14-5"><a href="#cb14-5" aria-label="5"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">50</span>) <span class="sc">+</span></span>
-<span id="cb14-6"><a href="#cb14-6" aria-label="6"></a>  <span class="fu">scale_x_log10</span>(<span class="at">labels =</span> scales<span class="sc">::</span>comma) <span class="sc">+</span></span>
-<span id="cb14-7"><a href="#cb14-7" aria-label="7"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Encounter length (seconds, log scale)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a><span class="co"># To study the length of the encounter with the UFO</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-label="2"></a>ufo <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-label="3"></a>  <span class="fu">filter</span>(encounter_length <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-label="4"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(encounter_length)) <span class="sc">+</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-label="5"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">50</span>) <span class="sc">+</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-label="6"></a>  <span class="fu">scale_x_log10</span>(<span class="at">labels =</span> scales<span class="sc">::</span>comma) <span class="sc">+</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-label="7"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Encounter length (seconds, log scale)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -662,14 +578,15 @@ cookieconsent.run({
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-label="1"></a><span class="co">#When do the sightings happen, and what is the usual report time gap?</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-label="2"></a></span>
-<span id="cb15-3"><a href="#cb15-3" aria-label="3"></a>ufo <span class="sc">|&gt;</span></span>
-<span id="cb15-4"><a href="#cb15-4" aria-label="4"></a>  <span class="fu">filter</span>(country <span class="sc">==</span> <span class="st">"us"</span>, <span class="sc">!</span><span class="fu">is.na</span>(latitude), longitude <span class="sc">&gt;</span> <span class="sc">-</span><span class="dv">130</span>, longitude <span class="sc">&lt;</span> <span class="sc">-</span><span class="dv">65</span>, latitude <span class="sc">&gt;</span> <span class="dv">24</span>, latitude <span class="sc">&lt;</span> <span class="dv">50</span>) <span class="sc">|&gt;</span></span>
-<span id="cb15-5"><a href="#cb15-5" aria-label="5"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(longitude, latitude)) <span class="sc">+</span></span>
-<span id="cb15-6"><a href="#cb15-6" aria-label="6"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.05</span>, <span class="at">size =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
-<span id="cb15-7"><a href="#cb15-7" aria-label="7"></a>  <span class="fu">coord_quickmap</span>() <span class="sc">+</span></span>
-<span id="cb15-8"><a href="#cb15-8" aria-label="8"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"US sightings"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-label="1"></a><span class="co">#When do the sightings happen, and what is the usual report time gap? Specifically in the united States because this is our area of focus.</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-label="2"></a>ufo <span class="ot">&lt;-</span> ufo <span class="sc">|&gt;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-label="3"></a><span class="fu">filter</span>(country <span class="sc">==</span> <span class="st">"us"</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-label="4"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-label="5"></a>ufo <span class="sc">|&gt;</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-label="6"></a>  <span class="fu">filter</span>(report_lag_days <span class="sc">&gt;=</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-label="7"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(report_lag_days)) <span class="sc">+</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-label="8"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">50</span>) <span class="sc">+</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-label="9"></a>  <span class="fu">scale_x_log10</span>(<span class="at">labels =</span> scales<span class="sc">::</span>comma)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -678,18 +595,173 @@ cookieconsent.run({
 </figure>
 </div>
 </div>
+</div>
+<div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-label="1"></a>ufo <span class="sc">|&gt;</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-label="2"></a>  <span class="fu">filter</span>(report_lag_days <span class="sc">&gt;=</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
-<span id="cb16-3"><a href="#cb16-3" aria-label="3"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(report_lag_days)) <span class="sc">+</span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-label="4"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">50</span>) <span class="sc">+</span></span>
-<span id="cb16-5"><a href="#cb16-5" aria-label="5"></a>  <span class="fu">scale_x_log10</span>(<span class="at">labels =</span> scales<span class="sc">::</span>comma)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a><span class="co">#Mapping out UFO sightings in the US</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-label="2"></a>ufo <span class="sc">|&gt;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-label="3"></a>  <span class="fu">filter</span>(country <span class="sc">==</span> <span class="st">"us"</span>, <span class="sc">!</span><span class="fu">is.na</span>(latitude), longitude <span class="sc">&gt;</span> <span class="sc">-</span><span class="dv">130</span>, longitude <span class="sc">&lt;</span> <span class="sc">-</span><span class="dv">65</span>, latitude <span class="sc">&gt;</span> <span class="dv">24</span>, latitude <span class="sc">&lt;</span> <span class="dv">50</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-label="4"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(longitude, latitude)) <span class="sc">+</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-label="5"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.05</span>, <span class="at">size =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-label="6"></a>  <span class="fu">coord_quickmap</span>() <span class="sc">+</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-label="7"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"US sightings"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="eda-member2_files/figure-html/unnamed-chunk-6-2.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="eda-member2_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-label="1"></a><span class="co">#To answer our research question and understand whether there is a relationship between UFO Sightings and political affiliation, i had to use a new data set from GitHub. Below is the code chunk to read it and take a look at it. </span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-label="2"></a>elections <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(</span>
+<span id="cb11-3"><a href="#cb11-3" aria-label="3"></a>  <span class="st">"https://github.com/pmheideman/us-county-election-results/releases/download/v1.0.0/us_county_results_summary.csv"</span>,</span>
+<span id="cb11-4"><a href="#cb11-4" aria-label="4"></a>  <span class="at">col_types =</span> readr<span class="sc">::</span><span class="fu">cols</span>(<span class="at">.default =</span> <span class="st">"c"</span>))</span>
+<span id="cb11-5"><a href="#cb11-5" aria-label="5"></a></span>
+<span id="cb11-6"><a href="#cb11-6" aria-label="6"></a><span class="fu">head</span>(elections)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 16
+  year  office state_fips state   state_po county_fips county_name n_districts
+  &lt;chr&gt; &lt;chr&gt;  &lt;chr&gt;      &lt;chr&gt;   &lt;chr&gt;    &lt;chr&gt;       &lt;chr&gt;       &lt;chr&gt;      
+1 1990  house  01         Alabama AL       01001       Autauga     1          
+2 1990  house  01         Alabama AL       01003       Baldwin     1          
+3 1990  house  01         Alabama AL       01005       Barbour     1          
+4 1990  house  01         Alabama AL       01007       Bibb        1          
+5 1990  house  01         Alabama AL       01009       Blount      1          
+6 1990  house  01         Alabama AL       01011       Bullock     1          
+# ℹ 8 more variables: dem_votes &lt;chr&gt;, rep_votes &lt;chr&gt;, other_votes &lt;chr&gt;,
+#   total_votes &lt;chr&gt;, dem_two_party_share &lt;chr&gt;, rep_share_of_total &lt;chr&gt;,
+#   status &lt;chr&gt;, quality_flag &lt;chr&gt;</code></pre>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-label="1"></a><span class="fu">library</span>(sf)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-label="2"></a><span class="fu">library</span>(tigris)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-label="3"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-label="4"></a><span class="fu">options</span>(<span class="at">tigris_use_cache =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-label="5"></a></span>
+<span id="cb13-6"><a href="#cb13-6" aria-label="6"></a><span class="co"># to prep the data</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-label="7"></a>elections_2010 <span class="ot">&lt;-</span> elections <span class="sc">|&gt;</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-label="8"></a>  <span class="fu">filter</span>(<span class="fu">tolower</span>(office) <span class="sc">==</span> <span class="st">"house"</span>, year <span class="sc">==</span> <span class="st">"2010"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-label="9"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb13-10"><a href="#cb13-10" aria-label="10"></a>    <span class="at">county_fips =</span> <span class="fu">str_pad</span>(county_fips, <span class="dv">5</span>, <span class="at">pad =</span> <span class="st">"0"</span>),</span>
+<span id="cb13-11"><a href="#cb13-11" aria-label="11"></a>    <span class="at">dem_two_party_share =</span> <span class="fu">as.numeric</span>(dem_two_party_share)</span>
+<span id="cb13-12"><a href="#cb13-12" aria-label="12"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-label="13"></a><span class="co"># keep one row per county (averages if a county appears more than once)</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-label="14"></a>  <span class="fu">group_by</span>(county_fips) <span class="sc">|&gt;</span></span>
+<span id="cb13-15"><a href="#cb13-15" aria-label="15"></a>  <span class="fu">summarise</span>(<span class="at">dem_two_party_share =</span> <span class="fu">mean</span>(dem_two_party_share, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb13-16"><a href="#cb13-16" aria-label="16"></a>            <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb13-17"><a href="#cb13-17" aria-label="17"></a></span>
+<span id="cb13-18"><a href="#cb13-18" aria-label="18"></a><span class="co"># County shapes (lower 48), in lat/long</span></span>
+<span id="cb13-19"><a href="#cb13-19" aria-label="19"></a>counties_sf <span class="ot">&lt;-</span> <span class="fu">counties</span>(<span class="at">cb =</span> <span class="cn">TRUE</span>, <span class="at">resolution =</span> <span class="st">"20m"</span>, <span class="at">class =</span> <span class="st">"sf"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb13-20"><a href="#cb13-20" aria-label="20"></a>  <span class="fu">filter</span>(<span class="sc">!</span>STATEFP <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"02"</span>, <span class="st">"15"</span>, <span class="st">"72"</span>, <span class="st">"78"</span>, <span class="st">"60"</span>, <span class="st">"66"</span>, <span class="st">"69"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb13-21"><a href="#cb13-21" aria-label="21"></a>  <span class="fu">st_transform</span>(<span class="dv">4326</span>) <span class="sc">|&gt;</span></span>
+<span id="cb13-22"><a href="#cb13-22" aria-label="22"></a>  <span class="fu">transmute</span>(<span class="at">county_fips =</span> GEOID)</span>
+<span id="cb13-23"><a href="#cb13-23" aria-label="23"></a></span>
+<span id="cb13-24"><a href="#cb13-24" aria-label="24"></a><span class="co"># Join: sf object on the LEFT so it stays a map</span></span>
+<span id="cb13-25"><a href="#cb13-25" aria-label="25"></a>election_map <span class="ot">&lt;-</span> counties_sf <span class="sc">|&gt;</span></span>
+<span id="cb13-26"><a href="#cb13-26" aria-label="26"></a>  <span class="fu">left_join</span>(elections_2010, <span class="at">by =</span> <span class="st">"county_fips"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-label="1"></a><span class="co">#The code below is how I obtained the map of political voting by county and UFO sightings. </span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-label="2"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-label="3"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-label="4"></a>  <span class="fu">geom_sf</span>(</span>
+<span id="cb14-5"><a href="#cb14-5" aria-label="5"></a>    <span class="at">data =</span> election_map,</span>
+<span id="cb14-6"><a href="#cb14-6" aria-label="6"></a>    <span class="fu">aes</span>(<span class="at">fill =</span> dem_two_party_share),</span>
+<span id="cb14-7"><a href="#cb14-7" aria-label="7"></a>    <span class="at">color =</span> <span class="st">"white"</span>,</span>
+<span id="cb14-8"><a href="#cb14-8" aria-label="8"></a>    <span class="at">linewidth =</span> <span class="fl">0.03</span>) <span class="sc">+</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-label="9"></a>  <span class="fu">geom_point</span>(</span>
+<span id="cb14-10"><a href="#cb14-10" aria-label="10"></a>    <span class="at">data =</span> ufo,</span>
+<span id="cb14-11"><a href="#cb14-11" aria-label="11"></a>    <span class="fu">aes</span>(<span class="at">x =</span> longitude, <span class="at">y =</span> latitude),</span>
+<span id="cb14-12"><a href="#cb14-12" aria-label="12"></a>    <span class="at">size =</span> <span class="fl">0.12</span>,</span>
+<span id="cb14-13"><a href="#cb14-13" aria-label="13"></a>    <span class="at">color =</span> <span class="st">"black"</span>) <span class="sc">+</span></span>
+<span id="cb14-14"><a href="#cb14-14" aria-label="14"></a>  <span class="co">#I wanted to add the colours and make them an easier indicator of political affiliation so naturally it was a variation of red and blue</span></span>
+<span id="cb14-15"><a href="#cb14-15" aria-label="15"></a>  <span class="fu">scale_fill_gradient2</span>(</span>
+<span id="cb14-16"><a href="#cb14-16" aria-label="16"></a>    <span class="at">low =</span> <span class="st">"#B2182B"</span>,</span>
+<span id="cb14-17"><a href="#cb14-17" aria-label="17"></a>    <span class="at">mid =</span> <span class="st">"#F7F7F7"</span>,</span>
+<span id="cb14-18"><a href="#cb14-18" aria-label="18"></a>    <span class="at">high =</span> <span class="st">"#2166AC"</span>,</span>
+<span id="cb14-19"><a href="#cb14-19" aria-label="19"></a>    <span class="at">midpoint =</span> <span class="fl">0.5</span>,</span>
+<span id="cb14-20"><a href="#cb14-20" aria-label="20"></a>    <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb14-21"><a href="#cb14-21" aria-label="21"></a>    <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_percent</span>(),</span>
+<span id="cb14-22"><a href="#cb14-22" aria-label="22"></a>    <span class="at">name =</span> <span class="st">"Democratic</span><span class="sc">\n</span><span class="st">Vote Share"</span>,</span>
+<span id="cb14-23"><a href="#cb14-23" aria-label="23"></a>    <span class="at">na.value =</span> <span class="st">"grey90"</span></span>
+<span id="cb14-24"><a href="#cb14-24" aria-label="24"></a>  ) <span class="sc">+</span></span>
+<span id="cb14-25"><a href="#cb14-25" aria-label="25"></a>  <span class="fu">coord_sf</span>(</span>
+<span id="cb14-26"><a href="#cb14-26" aria-label="26"></a>    <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">130</span>, <span class="sc">-</span><span class="dv">65</span>),</span>
+<span id="cb14-27"><a href="#cb14-27" aria-label="27"></a>    <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">24</span>, <span class="dv">50</span>),</span>
+<span id="cb14-28"><a href="#cb14-28" aria-label="28"></a>    <span class="at">expand =</span> <span class="cn">FALSE</span></span>
+<span id="cb14-29"><a href="#cb14-29" aria-label="29"></a>  ) <span class="sc">+</span></span>
+<span id="cb14-30"><a href="#cb14-30" aria-label="30"></a>  <span class="fu">labs</span>(</span>
+<span id="cb14-31"><a href="#cb14-31" aria-label="31"></a>    <span class="at">title =</span> <span class="st">"UFO Sightings and 2010 Voting Patterns"</span>,</span>
+<span id="cb14-32"><a href="#cb14-32" aria-label="32"></a>    <span class="at">subtitle =</span> <span class="st">"County-level US House election results"</span>,</span>
+<span id="cb14-33"><a href="#cb14-33" aria-label="33"></a>    <span class="at">caption =</span> <span class="st">"Red = higher Republican vote share | Blue = higher Democratic vote share"</span></span>
+<span id="cb14-34"><a href="#cb14-34" aria-label="34"></a>  ) <span class="sc">+</span></span>
+<span id="cb14-35"><a href="#cb14-35" aria-label="35"></a>  <span class="fu">theme_void</span>() <span class="sc">+</span></span>
+<span id="cb14-36"><a href="#cb14-36" aria-label="36"></a>  <span class="fu">theme</span>(</span>
+<span id="cb14-37"><a href="#cb14-37" aria-label="37"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="dv">16</span>),</span>
+<span id="cb14-38"><a href="#cb14-38" aria-label="38"></a>    <span class="at">plot.subtitle =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">11</span>),</span>
+<span id="cb14-39"><a href="#cb14-39" aria-label="39"></a>    <span class="at">legend.position =</span> <span class="st">"right"</span></span>
+<span id="cb14-40"><a href="#cb14-40" aria-label="40"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="eda-member2_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-label="1"></a><span class="co"># Get the 2010 military bases</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-label="2"></a><span class="fu">download.file</span>(<span class="st">"https://www2.census.gov/geo/tiger/TIGER2010/MIL/tl_2010_us_mil.zip"</span>,</span>
+<span id="cb15-3"><a href="#cb15-3" aria-label="3"></a>              <span class="st">"mil.zip"</span>, <span class="at">mode =</span> <span class="st">"wb"</span>)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-label="4"></a><span class="fu">unzip</span>(<span class="st">"mil.zip"</span>)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-label="5"></a>bases <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"tl_2010_us_mil.shp"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Reading layer `tl_2010_us_mil' from data source 
+  `C:\Users\lemin\OneDrive\Documents\GitHub\ds112-project-group-5\eda\tl_2010_us_mil.shp' 
+  using driver `ESRI Shapefile'
+Simple feature collection with 711 features and 8 fields
+Geometry type: MULTIPOLYGON
+Dimension:     XY
+Bounding box:  xmin: -176.8104 ymin: 17.98633 xmax: 174.1593 ymax: 68.88014
+Geodetic CRS:  NAD83</code></pre>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-label="1"></a><span class="co"># Turn each base area into one point</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-label="2"></a><span class="fu">sf_use_s2</span>(<span class="cn">FALSE</span>)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-label="3"></a>xy <span class="ot">&lt;-</span> <span class="fu">st_coordinates</span>(<span class="fu">st_centroid</span>(<span class="fu">st_geometry</span>(bases)))</span>
+<span id="cb17-4"><a href="#cb17-4" aria-label="4"></a>bases <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">longitude =</span> xy[, <span class="dv">1</span>], <span class="at">latitude =</span> xy[, <span class="dv">2</span>])</span>
+<span id="cb17-5"><a href="#cb17-5" aria-label="5"></a></span>
+<span id="cb17-6"><a href="#cb17-6" aria-label="6"></a><span class="co"># Map it into the UFO data set</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-label="7"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-label="8"></a>  <span class="fu">borders</span>(<span class="st">"state"</span>) <span class="sc">+</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-label="9"></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> ufo, <span class="fu">aes</span>(longitude, latitude), <span class="at">color =</span> <span class="st">"red"</span>, <span class="at">size =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
+<span id="cb17-10"><a href="#cb17-10" aria-label="10"></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> bases, <span class="fu">aes</span>(longitude, latitude), <span class="at">color =</span> <span class="st">"black"</span>) <span class="sc">+</span></span>
+<span id="cb17-11"><a href="#cb17-11" aria-label="11"></a>  <span class="fu">coord_quickmap</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">125</span>, <span class="sc">-</span><span class="dv">66</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">24</span>, <span class="dv">50</span>)) <span class="sc">+</span></span>
+<span id="cb17-12"><a href="#cb17-12" aria-label="12"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"UFO sightings (red) and military bases in 2010 (blue)"</span>) <span class="sc">+</span></span>
+<span id="cb17-13"><a href="#cb17-13" aria-label="13"></a>  <span class="fu">theme_void</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="eda-member2_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -1176,104 +1248,213 @@ cookieconsent.run({
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../eda/eda-member3.html" class="pagination-link" aria-label="Member 3 First Name &amp; Last Name Initial">
-        <span class="nav-page-text"><span class="chapter-title">Member 3 First Name &amp; Last Name Initial</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../appx/proposal.html" class="pagination-link" aria-label="UFO (Unidentified Flying Objects) analysis in the United States">
+        <span class="nav-page-text"><span class="chapter-title">UFO (Unidentified Flying Objects) analysis in the United States</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb17-1"><a href="#cb17-1" aria-label="1"></a><span class="co">---</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-label="2"></a><span class="an">title:</span><span class="co"> "T.K."</span></span>
-<span id="cb17-3"><a href="#cb17-3" aria-label="3"></a><span class="co">---</span></span>
-<span id="cb17-4"><a href="#cb17-4" aria-label="4"></a></span>
-<span id="cb17-5"><a href="#cb17-5" aria-label="5"></a>First, I will upload the data:</span>
-<span id="cb17-6"><a href="#cb17-6" aria-label="6"></a></span>
-<span id="cb17-9"><a href="#cb17-9" aria-label="7"></a><span class="in">```{r}</span></span>
-<span id="cb17-10"><a href="#cb17-10" aria-label="8"></a>ufo_sightings <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">"https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2019/2019-06-25/ufo_sightings.csv"</span>)</span>
-<span id="cb17-11"><a href="#cb17-11" aria-label="9"></a></span>
-<span id="cb17-12"><a href="#cb17-12" aria-label="10"></a><span class="fu">head</span>(ufo_sightings)</span>
-<span id="cb17-13"><a href="#cb17-13" aria-label="11"></a><span class="in">```</span></span>
-<span id="cb17-14"><a href="#cb17-14" aria-label="12"></a></span>
-<span id="cb17-15"><a href="#cb17-15" aria-label="13"></a>Then, I will do some analysis similar to TidyTuesday to understand the data a little more. </span>
-<span id="cb17-16"><a href="#cb17-16" aria-label="14"></a></span>
-<span id="cb17-19"><a href="#cb17-19" aria-label="15"></a><span class="in">```{r}</span></span>
-<span id="cb17-20"><a href="#cb17-20" aria-label="16"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb17-21"><a href="#cb17-21" aria-label="17"></a><span class="fu">library</span>(lubridate)</span>
-<span id="cb17-22"><a href="#cb17-22" aria-label="18"></a></span>
-<span id="cb17-23"><a href="#cb17-23" aria-label="19"></a>ufo <span class="ot">&lt;-</span> ufo_sightings <span class="sc">|&gt;</span></span>
-<span id="cb17-24"><a href="#cb17-24" aria-label="20"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb17-25"><a href="#cb17-25" aria-label="21"></a>    <span class="at">date_time       =</span> <span class="fu">mdy_hm</span>(date_time),</span>
-<span id="cb17-26"><a href="#cb17-26" aria-label="22"></a>    <span class="at">date_documented =</span> <span class="fu">mdy</span>(date_documented),</span>
-<span id="cb17-27"><a href="#cb17-27" aria-label="23"></a>    <span class="at">year            =</span> <span class="fu">year</span>(date_time),</span>
-<span id="cb17-28"><a href="#cb17-28" aria-label="24"></a>    <span class="at">month           =</span> <span class="fu">month</span>(date_time, <span class="at">label =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb17-29"><a href="#cb17-29" aria-label="25"></a>    <span class="at">hour            =</span> <span class="fu">hour</span>(date_time),</span>
-<span id="cb17-30"><a href="#cb17-30" aria-label="26"></a>    <span class="at">report_lag_days =</span> <span class="fu">as.numeric</span>(date_documented <span class="sc">-</span> <span class="fu">as_date</span>(date_time))</span>
-<span id="cb17-31"><a href="#cb17-31" aria-label="27"></a>  )</span>
-<span id="cb17-32"><a href="#cb17-32" aria-label="28"></a></span>
-<span id="cb17-33"><a href="#cb17-33" aria-label="29"></a><span class="in">```</span></span>
-<span id="cb17-34"><a href="#cb17-34" aria-label="30"></a><span class="at">&gt; This chode chunck is good to read the dates as dates and not as text</span></span>
-<span id="cb17-35"><a href="#cb17-35" aria-label="31"></a></span>
-<span id="cb17-38"><a href="#cb17-38" aria-label="32"></a><span class="in">```{r}</span></span>
-<span id="cb17-39"><a href="#cb17-39" aria-label="33"></a><span class="co"># To study the shape of the UFO</span></span>
-<span id="cb17-40"><a href="#cb17-40" aria-label="34"></a>ufo <span class="sc">|&gt;</span> <span class="fu">count</span>(country, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb17-41"><a href="#cb17-41" aria-label="35"></a>ufo <span class="sc">|&gt;</span> <span class="fu">count</span>(ufo_shape, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span> <span class="fu">print</span>(<span class="at">n =</span> <span class="dv">30</span>)</span>
-<span id="cb17-42"><a href="#cb17-42" aria-label="36"></a>ufo <span class="sc">|&gt;</span> <span class="fu">count</span>(state, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span> <span class="fu">head</span>(<span class="dv">15</span>)</span>
-<span id="cb17-43"><a href="#cb17-43" aria-label="37"></a></span>
-<span id="cb17-44"><a href="#cb17-44" aria-label="38"></a>ufo <span class="sc">|&gt;</span></span>
-<span id="cb17-45"><a href="#cb17-45" aria-label="39"></a>  <span class="fu">count</span>(ufo_shape) <span class="sc">|&gt;</span></span>
-<span id="cb17-46"><a href="#cb17-46" aria-label="40"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(ufo_shape)) <span class="sc">|&gt;</span></span>
-<span id="cb17-47"><a href="#cb17-47" aria-label="41"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(n, <span class="fu">fct_reorder</span>(ufo_shape, n))) <span class="sc">+</span></span>
-<span id="cb17-48"><a href="#cb17-48" aria-label="42"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
-<span id="cb17-49"><a href="#cb17-49" aria-label="43"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Sightings"</span>, <span class="at">y =</span> <span class="cn">NULL</span>, <span class="at">title =</span> <span class="st">"Reported UFO shapes"</span>)</span>
-<span id="cb17-50"><a href="#cb17-50" aria-label="44"></a><span class="in">```</span></span>
-<span id="cb17-51"><a href="#cb17-51" aria-label="45"></a><span class="at">&gt; It's interesting to see that the most common shape is light, which technically is not a shape yet is the most popular. This is consistent with the idea that it might be an alien presence and it's got light. It's intersrting to see that there's a 'ciagr' shape UFO and it's been repostd quite a but too. </span></span>
-<span id="cb17-52"><a href="#cb17-52" aria-label="46"></a></span>
-<span id="cb17-55"><a href="#cb17-55" aria-label="47"></a><span class="in">```{r}</span></span>
-<span id="cb17-56"><a href="#cb17-56" aria-label="48"></a><span class="co"># To study when the uFOs happen most often:</span></span>
-<span id="cb17-57"><a href="#cb17-57" aria-label="49"></a></span>
-<span id="cb17-58"><a href="#cb17-58" aria-label="50"></a><span class="co"># Over the years</span></span>
-<span id="cb17-59"><a href="#cb17-59" aria-label="51"></a>ufo <span class="sc">|&gt;</span></span>
-<span id="cb17-60"><a href="#cb17-60" aria-label="52"></a>  <span class="fu">filter</span>(year <span class="sc">&gt;=</span> <span class="dv">1990</span>) <span class="sc">|&gt;</span></span>
-<span id="cb17-61"><a href="#cb17-61" aria-label="53"></a>  <span class="fu">count</span>(year) <span class="sc">|&gt;</span></span>
-<span id="cb17-62"><a href="#cb17-62" aria-label="54"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(year, n)) <span class="sc">+</span></span>
-<span id="cb17-63"><a href="#cb17-63" aria-label="55"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb17-64"><a href="#cb17-64" aria-label="56"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Sightings per year"</span>, <span class="at">y =</span> <span class="st">"Sightings"</span>)</span>
-<span id="cb17-65"><a href="#cb17-65" aria-label="57"></a></span>
-<span id="cb17-66"><a href="#cb17-66" aria-label="58"></a><span class="co"># By month and hour</span></span>
-<span id="cb17-67"><a href="#cb17-67" aria-label="59"></a>ufo <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(month)) <span class="sc">|&gt;</span> <span class="fu">count</span>(month) <span class="sc">|&gt;</span></span>
-<span id="cb17-68"><a href="#cb17-68" aria-label="60"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(month, n)) <span class="sc">+</span> <span class="fu">geom_col</span>()</span>
-<span id="cb17-69"><a href="#cb17-69" aria-label="61"></a></span>
-<span id="cb17-70"><a href="#cb17-70" aria-label="62"></a>ufo <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(hour)) <span class="sc">|&gt;</span> <span class="fu">count</span>(hour) <span class="sc">|&gt;</span></span>
-<span id="cb17-71"><a href="#cb17-71" aria-label="63"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(hour, n)) <span class="sc">+</span> <span class="fu">geom_col</span>()</span>
-<span id="cb17-72"><a href="#cb17-72" aria-label="64"></a><span class="in">```</span></span>
-<span id="cb17-73"><a href="#cb17-73" aria-label="65"></a><span class="at">&gt; Up untill the year 2013 there was an overall uoward trending pattern where UFO sightings has increased. The peak as it looks like in this graph was 2013. Between 2013 and 2015, we notice a sharp decrease in UFO sightings. When it comes to sightings according to the months, we see an overall higher UFO sightings rate in summer compared to winter and this might be due the fact that more people would go outside when it's good and warm weather as opposed to cold. Quite intuitively, we see that UFO sightings are more common at night. This is also consistent with the fact that the most popular shape reported for UFO sightings is also light and it makes sense that we see the light much brighter during the night, which is when the UFO sightings are by far the most frequent.</span></span>
-<span id="cb17-74"><a href="#cb17-74" aria-label="66"></a></span>
-<span id="cb17-77"><a href="#cb17-77" aria-label="67"></a><span class="in">```{r}</span></span>
-<span id="cb17-78"><a href="#cb17-78" aria-label="68"></a><span class="co"># To study the length of the encounter with the UFO</span></span>
-<span id="cb17-79"><a href="#cb17-79" aria-label="69"></a>ufo <span class="sc">|&gt;</span></span>
-<span id="cb17-80"><a href="#cb17-80" aria-label="70"></a>  <span class="fu">filter</span>(encounter_length <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
-<span id="cb17-81"><a href="#cb17-81" aria-label="71"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(encounter_length)) <span class="sc">+</span></span>
-<span id="cb17-82"><a href="#cb17-82" aria-label="72"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">50</span>) <span class="sc">+</span></span>
-<span id="cb17-83"><a href="#cb17-83" aria-label="73"></a>  <span class="fu">scale_x_log10</span>(<span class="at">labels =</span> scales<span class="sc">::</span>comma) <span class="sc">+</span></span>
-<span id="cb17-84"><a href="#cb17-84" aria-label="74"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Encounter length (seconds, log scale)"</span>)</span>
-<span id="cb17-85"><a href="#cb17-85" aria-label="75"></a><span class="in">```</span></span>
-<span id="cb17-86"><a href="#cb17-86" aria-label="76"></a><span class="at">&gt; The scale is in log because seconds is too small and hard to visualize with this many observations. </span></span>
-<span id="cb17-87"><a href="#cb17-87" aria-label="77"></a></span>
-<span id="cb17-90"><a href="#cb17-90" aria-label="78"></a><span class="in">```{r}</span></span>
-<span id="cb17-91"><a href="#cb17-91" aria-label="79"></a><span class="co">#When do the sightings happen, and what is the usual report time gap?</span></span>
-<span id="cb17-92"><a href="#cb17-92" aria-label="80"></a></span>
-<span id="cb17-93"><a href="#cb17-93" aria-label="81"></a>ufo <span class="sc">|&gt;</span></span>
-<span id="cb17-94"><a href="#cb17-94" aria-label="82"></a>  <span class="fu">filter</span>(country <span class="sc">==</span> <span class="st">"us"</span>, <span class="sc">!</span><span class="fu">is.na</span>(latitude), longitude <span class="sc">&gt;</span> <span class="sc">-</span><span class="dv">130</span>, longitude <span class="sc">&lt;</span> <span class="sc">-</span><span class="dv">65</span>, latitude <span class="sc">&gt;</span> <span class="dv">24</span>, latitude <span class="sc">&lt;</span> <span class="dv">50</span>) <span class="sc">|&gt;</span></span>
-<span id="cb17-95"><a href="#cb17-95" aria-label="83"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(longitude, latitude)) <span class="sc">+</span></span>
-<span id="cb17-96"><a href="#cb17-96" aria-label="84"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.05</span>, <span class="at">size =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
-<span id="cb17-97"><a href="#cb17-97" aria-label="85"></a>  <span class="fu">coord_quickmap</span>() <span class="sc">+</span></span>
-<span id="cb17-98"><a href="#cb17-98" aria-label="86"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"US sightings"</span>)</span>
-<span id="cb17-99"><a href="#cb17-99" aria-label="87"></a></span>
-<span id="cb17-100"><a href="#cb17-100" aria-label="88"></a>ufo <span class="sc">|&gt;</span></span>
-<span id="cb17-101"><a href="#cb17-101" aria-label="89"></a>  <span class="fu">filter</span>(report_lag_days <span class="sc">&gt;=</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
-<span id="cb17-102"><a href="#cb17-102" aria-label="90"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(report_lag_days)) <span class="sc">+</span></span>
-<span id="cb17-103"><a href="#cb17-103" aria-label="91"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">50</span>) <span class="sc">+</span></span>
-<span id="cb17-104"><a href="#cb17-104" aria-label="92"></a>  <span class="fu">scale_x_log10</span>(<span class="at">labels =</span> scales<span class="sc">::</span>comma)</span>
-<span id="cb17-105"><a href="#cb17-105" aria-label="93"></a><span class="in">```</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb18-1"><a href="#cb18-1" aria-label="1"></a><span class="co">---</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-label="2"></a><span class="an">title:</span><span class="co"> "T.K."</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-label="3"></a><span class="co">---</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-label="4"></a></span>
+<span id="cb18-5"><a href="#cb18-5" aria-label="5"></a></span>
+<span id="cb18-6"><a href="#cb18-6" aria-label="6"></a></span>
+<span id="cb18-9"><a href="#cb18-9" aria-label="7"></a><span class="in">```{r}</span></span>
+<span id="cb18-10"><a href="#cb18-10" aria-label="8"></a><span class="co">#First, uploading the data and taking a look at it.</span></span>
+<span id="cb18-11"><a href="#cb18-11" aria-label="9"></a>ufo_sightings <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">"https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2019/2019-06-25/ufo_sightings.csv"</span>)</span>
+<span id="cb18-12"><a href="#cb18-12" aria-label="10"></a></span>
+<span id="cb18-13"><a href="#cb18-13" aria-label="11"></a><span class="fu">head</span>(ufo_sightings)</span>
+<span id="cb18-14"><a href="#cb18-14" aria-label="12"></a><span class="in">```</span></span>
+<span id="cb18-15"><a href="#cb18-15" aria-label="13"></a></span>
+<span id="cb18-16"><a href="#cb18-16" aria-label="14"></a>Then, I will do some analysis similar to TidyTuesday to understand the data a little more. </span>
+<span id="cb18-17"><a href="#cb18-17" aria-label="15"></a></span>
+<span id="cb18-20"><a href="#cb18-20" aria-label="16"></a><span class="in">```{r}</span></span>
+<span id="cb18-21"><a href="#cb18-21" aria-label="17"></a><span class="co">#Then, uploading the necessary packages</span></span>
+<span id="cb18-22"><a href="#cb18-22" aria-label="18"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb18-23"><a href="#cb18-23" aria-label="19"></a><span class="fu">library</span>(lubridate)</span>
+<span id="cb18-24"><a href="#cb18-24" aria-label="20"></a></span>
+<span id="cb18-25"><a href="#cb18-25" aria-label="21"></a><span class="co">#I had to change the format of some of the variables in the data set so we can analyze them. Below, I changed the variables so they are read as dates and not as text.</span></span>
+<span id="cb18-26"><a href="#cb18-26" aria-label="22"></a>ufo <span class="ot">&lt;-</span> ufo_sightings <span class="sc">|&gt;</span></span>
+<span id="cb18-27"><a href="#cb18-27" aria-label="23"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb18-28"><a href="#cb18-28" aria-label="24"></a>    <span class="at">date_time       =</span> <span class="fu">mdy_hm</span>(date_time),</span>
+<span id="cb18-29"><a href="#cb18-29" aria-label="25"></a>    <span class="at">date_documented =</span> <span class="fu">mdy</span>(date_documented),</span>
+<span id="cb18-30"><a href="#cb18-30" aria-label="26"></a>    <span class="at">year            =</span> <span class="fu">year</span>(date_time),</span>
+<span id="cb18-31"><a href="#cb18-31" aria-label="27"></a>    <span class="at">month           =</span> <span class="fu">month</span>(date_time, <span class="at">label =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb18-32"><a href="#cb18-32" aria-label="28"></a>    <span class="at">hour            =</span> <span class="fu">hour</span>(date_time),</span>
+<span id="cb18-33"><a href="#cb18-33" aria-label="29"></a>    <span class="at">report_lag_days =</span> <span class="fu">as.numeric</span>(date_documented <span class="sc">-</span> <span class="fu">as_date</span>(date_time))</span>
+<span id="cb18-34"><a href="#cb18-34" aria-label="30"></a>  )</span>
+<span id="cb18-35"><a href="#cb18-35" aria-label="31"></a></span>
+<span id="cb18-36"><a href="#cb18-36" aria-label="32"></a><span class="in">```</span></span>
+<span id="cb18-37"><a href="#cb18-37" aria-label="33"></a></span>
+<span id="cb18-38"><a href="#cb18-38" aria-label="34"></a></span>
+<span id="cb18-41"><a href="#cb18-41" aria-label="35"></a><span class="in">```{r}</span></span>
+<span id="cb18-42"><a href="#cb18-42" aria-label="36"></a><span class="co"># To study the shape of the UFO</span></span>
+<span id="cb18-43"><a href="#cb18-43" aria-label="37"></a>ufo <span class="sc">|&gt;</span></span>
+<span id="cb18-44"><a href="#cb18-44" aria-label="38"></a>  <span class="fu">count</span>(ufo_shape) <span class="sc">|&gt;</span></span>
+<span id="cb18-45"><a href="#cb18-45" aria-label="39"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(ufo_shape)) <span class="sc">|&gt;</span></span>
+<span id="cb18-46"><a href="#cb18-46" aria-label="40"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(n, <span class="fu">fct_reorder</span>(ufo_shape, n))) <span class="sc">+</span></span>
+<span id="cb18-47"><a href="#cb18-47" aria-label="41"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb18-48"><a href="#cb18-48" aria-label="42"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Sightings"</span>, <span class="at">y =</span> <span class="cn">NULL</span>, <span class="at">title =</span> <span class="st">"Reported UFO shapes"</span>)</span>
+<span id="cb18-49"><a href="#cb18-49" aria-label="43"></a><span class="in">```</span></span>
+<span id="cb18-50"><a href="#cb18-50" aria-label="44"></a><span class="at">&gt; It's interesting to see that the most common shape is light, which technically is not a shape yet is the most popular. This is consistent with the idea that it might be an alien presence and it's got light. It's intersrting to see that there's a 'ciagr' shape UFO and it's been repostd quite a but too. </span></span>
+<span id="cb18-51"><a href="#cb18-51" aria-label="45"></a></span>
+<span id="cb18-54"><a href="#cb18-54" aria-label="46"></a><span class="in">```{r}</span></span>
+<span id="cb18-55"><a href="#cb18-55" aria-label="47"></a><span class="co"># To study when the uFOs happen most often:</span></span>
+<span id="cb18-56"><a href="#cb18-56" aria-label="48"></a></span>
+<span id="cb18-57"><a href="#cb18-57" aria-label="49"></a><span class="co"># Over the years</span></span>
+<span id="cb18-58"><a href="#cb18-58" aria-label="50"></a>ufo <span class="sc">|&gt;</span></span>
+<span id="cb18-59"><a href="#cb18-59" aria-label="51"></a>  <span class="fu">filter</span>(year <span class="sc">&gt;=</span> <span class="dv">1990</span>) <span class="sc">|&gt;</span></span>
+<span id="cb18-60"><a href="#cb18-60" aria-label="52"></a>  <span class="fu">count</span>(year) <span class="sc">|&gt;</span></span>
+<span id="cb18-61"><a href="#cb18-61" aria-label="53"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(year, n)) <span class="sc">+</span></span>
+<span id="cb18-62"><a href="#cb18-62" aria-label="54"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb18-63"><a href="#cb18-63" aria-label="55"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Sightings per year"</span>, <span class="at">y =</span> <span class="st">"Sightings"</span>)</span>
+<span id="cb18-64"><a href="#cb18-64" aria-label="56"></a></span>
+<span id="cb18-65"><a href="#cb18-65" aria-label="57"></a><span class="co"># By month and hour</span></span>
+<span id="cb18-66"><a href="#cb18-66" aria-label="58"></a>ufo <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(month)) <span class="sc">|&gt;</span> <span class="fu">count</span>(month) <span class="sc">|&gt;</span></span>
+<span id="cb18-67"><a href="#cb18-67" aria-label="59"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(month, n)) <span class="sc">+</span> <span class="fu">geom_col</span>()</span>
+<span id="cb18-68"><a href="#cb18-68" aria-label="60"></a></span>
+<span id="cb18-69"><a href="#cb18-69" aria-label="61"></a>ufo <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(hour)) <span class="sc">|&gt;</span> <span class="fu">count</span>(hour) <span class="sc">|&gt;</span></span>
+<span id="cb18-70"><a href="#cb18-70" aria-label="62"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(hour, n)) <span class="sc">+</span> <span class="fu">geom_col</span>()</span>
+<span id="cb18-71"><a href="#cb18-71" aria-label="63"></a><span class="in">```</span></span>
+<span id="cb18-72"><a href="#cb18-72" aria-label="64"></a><span class="at">&gt; Up untill the year 2013 there was an overall uoward trending pattern where UFO sightings has increased. The peak as it looks like in this graph was 2013. Between 2013 and 2015, we notice a sharp decrease in UFO sightings. When it comes to sightings according to the months, we see an overall higher UFO sightings rate in summer compared to winter and this might be due the fact that more people would go outside when it's good and warm weather as opposed to cold. Quite intuitively, we see that UFO sightings are more common at night. This is also consistent with the fact that the most popular shape reported for UFO sightings is also light and it makes sense that we see the light much brighter during the night, which is when the UFO sightings are by far the most frequent.</span></span>
+<span id="cb18-73"><a href="#cb18-73" aria-label="65"></a></span>
+<span id="cb18-76"><a href="#cb18-76" aria-label="66"></a><span class="in">```{r}</span></span>
+<span id="cb18-77"><a href="#cb18-77" aria-label="67"></a><span class="co"># To study the length of the encounter with the UFO</span></span>
+<span id="cb18-78"><a href="#cb18-78" aria-label="68"></a>ufo <span class="sc">|&gt;</span></span>
+<span id="cb18-79"><a href="#cb18-79" aria-label="69"></a>  <span class="fu">filter</span>(encounter_length <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
+<span id="cb18-80"><a href="#cb18-80" aria-label="70"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(encounter_length)) <span class="sc">+</span></span>
+<span id="cb18-81"><a href="#cb18-81" aria-label="71"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">50</span>) <span class="sc">+</span></span>
+<span id="cb18-82"><a href="#cb18-82" aria-label="72"></a>  <span class="fu">scale_x_log10</span>(<span class="at">labels =</span> scales<span class="sc">::</span>comma) <span class="sc">+</span></span>
+<span id="cb18-83"><a href="#cb18-83" aria-label="73"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Encounter length (seconds, log scale)"</span>)</span>
+<span id="cb18-84"><a href="#cb18-84" aria-label="74"></a><span class="in">```</span></span>
+<span id="cb18-85"><a href="#cb18-85" aria-label="75"></a><span class="at">&gt; The scale is in log because seconds is too small and hard to visualize with this many observations. </span></span>
+<span id="cb18-86"><a href="#cb18-86" aria-label="76"></a></span>
+<span id="cb18-87"><a href="#cb18-87" aria-label="77"></a></span>
+<span id="cb18-90"><a href="#cb18-90" aria-label="78"></a><span class="in">```{r}</span></span>
+<span id="cb18-91"><a href="#cb18-91" aria-label="79"></a><span class="co">#When do the sightings happen, and what is the usual report time gap? Specifically in the united States because this is our area of focus.</span></span>
+<span id="cb18-92"><a href="#cb18-92" aria-label="80"></a>ufo <span class="ot">&lt;-</span> ufo <span class="sc">|&gt;</span></span>
+<span id="cb18-93"><a href="#cb18-93" aria-label="81"></a><span class="fu">filter</span>(country <span class="sc">==</span> <span class="st">"us"</span>)</span>
+<span id="cb18-94"><a href="#cb18-94" aria-label="82"></a></span>
+<span id="cb18-95"><a href="#cb18-95" aria-label="83"></a>ufo <span class="sc">|&gt;</span></span>
+<span id="cb18-96"><a href="#cb18-96" aria-label="84"></a>  <span class="fu">filter</span>(report_lag_days <span class="sc">&gt;=</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
+<span id="cb18-97"><a href="#cb18-97" aria-label="85"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(report_lag_days)) <span class="sc">+</span></span>
+<span id="cb18-98"><a href="#cb18-98" aria-label="86"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">50</span>) <span class="sc">+</span></span>
+<span id="cb18-99"><a href="#cb18-99" aria-label="87"></a>  <span class="fu">scale_x_log10</span>(<span class="at">labels =</span> scales<span class="sc">::</span>comma)</span>
+<span id="cb18-100"><a href="#cb18-100" aria-label="88"></a><span class="in">```</span></span>
+<span id="cb18-103"><a href="#cb18-103" aria-label="89"></a><span class="in">```{r}</span></span>
+<span id="cb18-104"><a href="#cb18-104" aria-label="90"></a><span class="co">#Mapping out UFO sightings in the US</span></span>
+<span id="cb18-105"><a href="#cb18-105" aria-label="91"></a>ufo <span class="sc">|&gt;</span></span>
+<span id="cb18-106"><a href="#cb18-106" aria-label="92"></a>  <span class="fu">filter</span>(country <span class="sc">==</span> <span class="st">"us"</span>, <span class="sc">!</span><span class="fu">is.na</span>(latitude), longitude <span class="sc">&gt;</span> <span class="sc">-</span><span class="dv">130</span>, longitude <span class="sc">&lt;</span> <span class="sc">-</span><span class="dv">65</span>, latitude <span class="sc">&gt;</span> <span class="dv">24</span>, latitude <span class="sc">&lt;</span> <span class="dv">50</span>) <span class="sc">|&gt;</span></span>
+<span id="cb18-107"><a href="#cb18-107" aria-label="93"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(longitude, latitude)) <span class="sc">+</span></span>
+<span id="cb18-108"><a href="#cb18-108" aria-label="94"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.05</span>, <span class="at">size =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
+<span id="cb18-109"><a href="#cb18-109" aria-label="95"></a>  <span class="fu">coord_quickmap</span>() <span class="sc">+</span></span>
+<span id="cb18-110"><a href="#cb18-110" aria-label="96"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"US sightings"</span>)</span>
+<span id="cb18-111"><a href="#cb18-111" aria-label="97"></a><span class="in">```</span></span>
+<span id="cb18-112"><a href="#cb18-112" aria-label="98"></a></span>
+<span id="cb18-115"><a href="#cb18-115" aria-label="99"></a><span class="in">```{r}</span></span>
+<span id="cb18-116"><a href="#cb18-116" aria-label="100"></a><span class="co">#To answer our research question and understand whether there is a relationship between UFO Sightings and political affiliation, i had to use a new data set from GitHub. Below is the code chunk to read it and take a look at it. </span></span>
+<span id="cb18-117"><a href="#cb18-117" aria-label="101"></a>elections <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(</span>
+<span id="cb18-118"><a href="#cb18-118" aria-label="102"></a>  <span class="st">"https://github.com/pmheideman/us-county-election-results/releases/download/v1.0.0/us_county_results_summary.csv"</span>,</span>
+<span id="cb18-119"><a href="#cb18-119" aria-label="103"></a>  <span class="at">col_types =</span> readr<span class="sc">::</span><span class="fu">cols</span>(<span class="at">.default =</span> <span class="st">"c"</span>))</span>
+<span id="cb18-120"><a href="#cb18-120" aria-label="104"></a></span>
+<span id="cb18-121"><a href="#cb18-121" aria-label="105"></a><span class="fu">head</span>(elections)</span>
+<span id="cb18-122"><a href="#cb18-122" aria-label="106"></a><span class="in">```</span> </span>
+<span id="cb18-123"><a href="#cb18-123" aria-label="107"></a> </span>
+<span id="cb18-126"><a href="#cb18-126" aria-label="108"></a><span class="in">```{r}</span></span>
+<span id="cb18-127"><a href="#cb18-127" aria-label="109"></a><span class="fu">library</span>(sf)</span>
+<span id="cb18-128"><a href="#cb18-128" aria-label="110"></a><span class="fu">library</span>(tigris)</span>
+<span id="cb18-129"><a href="#cb18-129" aria-label="111"></a></span>
+<span id="cb18-130"><a href="#cb18-130" aria-label="112"></a><span class="fu">options</span>(<span class="at">tigris_use_cache =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb18-131"><a href="#cb18-131" aria-label="113"></a></span>
+<span id="cb18-132"><a href="#cb18-132" aria-label="114"></a><span class="co"># to prep the data</span></span>
+<span id="cb18-133"><a href="#cb18-133" aria-label="115"></a>elections_2010 <span class="ot">&lt;-</span> elections <span class="sc">|&gt;</span></span>
+<span id="cb18-134"><a href="#cb18-134" aria-label="116"></a>  <span class="fu">filter</span>(<span class="fu">tolower</span>(office) <span class="sc">==</span> <span class="st">"house"</span>, year <span class="sc">==</span> <span class="st">"2010"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb18-135"><a href="#cb18-135" aria-label="117"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb18-136"><a href="#cb18-136" aria-label="118"></a>    <span class="at">county_fips =</span> <span class="fu">str_pad</span>(county_fips, <span class="dv">5</span>, <span class="at">pad =</span> <span class="st">"0"</span>),</span>
+<span id="cb18-137"><a href="#cb18-137" aria-label="119"></a>    <span class="at">dem_two_party_share =</span> <span class="fu">as.numeric</span>(dem_two_party_share)</span>
+<span id="cb18-138"><a href="#cb18-138" aria-label="120"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb18-139"><a href="#cb18-139" aria-label="121"></a><span class="co"># keep one row per county (averages if a county appears more than once)</span></span>
+<span id="cb18-140"><a href="#cb18-140" aria-label="122"></a>  <span class="fu">group_by</span>(county_fips) <span class="sc">|&gt;</span></span>
+<span id="cb18-141"><a href="#cb18-141" aria-label="123"></a>  <span class="fu">summarise</span>(<span class="at">dem_two_party_share =</span> <span class="fu">mean</span>(dem_two_party_share, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb18-142"><a href="#cb18-142" aria-label="124"></a>            <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb18-143"><a href="#cb18-143" aria-label="125"></a></span>
+<span id="cb18-144"><a href="#cb18-144" aria-label="126"></a><span class="co"># County shapes (lower 48), in lat/long</span></span>
+<span id="cb18-145"><a href="#cb18-145" aria-label="127"></a>counties_sf <span class="ot">&lt;-</span> <span class="fu">counties</span>(<span class="at">cb =</span> <span class="cn">TRUE</span>, <span class="at">resolution =</span> <span class="st">"20m"</span>, <span class="at">class =</span> <span class="st">"sf"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb18-146"><a href="#cb18-146" aria-label="128"></a>  <span class="fu">filter</span>(<span class="sc">!</span>STATEFP <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"02"</span>, <span class="st">"15"</span>, <span class="st">"72"</span>, <span class="st">"78"</span>, <span class="st">"60"</span>, <span class="st">"66"</span>, <span class="st">"69"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb18-147"><a href="#cb18-147" aria-label="129"></a>  <span class="fu">st_transform</span>(<span class="dv">4326</span>) <span class="sc">|&gt;</span></span>
+<span id="cb18-148"><a href="#cb18-148" aria-label="130"></a>  <span class="fu">transmute</span>(<span class="at">county_fips =</span> GEOID)</span>
+<span id="cb18-149"><a href="#cb18-149" aria-label="131"></a></span>
+<span id="cb18-150"><a href="#cb18-150" aria-label="132"></a><span class="co"># Join: sf object on the LEFT so it stays a map</span></span>
+<span id="cb18-151"><a href="#cb18-151" aria-label="133"></a>election_map <span class="ot">&lt;-</span> counties_sf <span class="sc">|&gt;</span></span>
+<span id="cb18-152"><a href="#cb18-152" aria-label="134"></a>  <span class="fu">left_join</span>(elections_2010, <span class="at">by =</span> <span class="st">"county_fips"</span>)</span>
+<span id="cb18-153"><a href="#cb18-153" aria-label="135"></a><span class="in">```</span></span>
+<span id="cb18-154"><a href="#cb18-154" aria-label="136"></a></span>
+<span id="cb18-157"><a href="#cb18-157" aria-label="137"></a><span class="in">```{r}</span></span>
+<span id="cb18-158"><a href="#cb18-158" aria-label="138"></a><span class="co">#The code below is how I obtained the map of political voting by county and UFO sightings. </span></span>
+<span id="cb18-159"><a href="#cb18-159" aria-label="139"></a></span>
+<span id="cb18-160"><a href="#cb18-160" aria-label="140"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb18-161"><a href="#cb18-161" aria-label="141"></a>  <span class="fu">geom_sf</span>(</span>
+<span id="cb18-162"><a href="#cb18-162" aria-label="142"></a>    <span class="at">data =</span> election_map,</span>
+<span id="cb18-163"><a href="#cb18-163" aria-label="143"></a>    <span class="fu">aes</span>(<span class="at">fill =</span> dem_two_party_share),</span>
+<span id="cb18-164"><a href="#cb18-164" aria-label="144"></a>    <span class="at">color =</span> <span class="st">"white"</span>,</span>
+<span id="cb18-165"><a href="#cb18-165" aria-label="145"></a>    <span class="at">linewidth =</span> <span class="fl">0.03</span>) <span class="sc">+</span></span>
+<span id="cb18-166"><a href="#cb18-166" aria-label="146"></a>  <span class="fu">geom_point</span>(</span>
+<span id="cb18-167"><a href="#cb18-167" aria-label="147"></a>    <span class="at">data =</span> ufo,</span>
+<span id="cb18-168"><a href="#cb18-168" aria-label="148"></a>    <span class="fu">aes</span>(<span class="at">x =</span> longitude, <span class="at">y =</span> latitude),</span>
+<span id="cb18-169"><a href="#cb18-169" aria-label="149"></a>    <span class="at">size =</span> <span class="fl">0.12</span>,</span>
+<span id="cb18-170"><a href="#cb18-170" aria-label="150"></a>    <span class="at">color =</span> <span class="st">"black"</span>) <span class="sc">+</span></span>
+<span id="cb18-171"><a href="#cb18-171" aria-label="151"></a>  <span class="co">#I wanted to add the colours and make them an easier indicator of political affiliation so naturally it was a variation of red and blue</span></span>
+<span id="cb18-172"><a href="#cb18-172" aria-label="152"></a>  <span class="fu">scale_fill_gradient2</span>(</span>
+<span id="cb18-173"><a href="#cb18-173" aria-label="153"></a>    <span class="at">low =</span> <span class="st">"#B2182B"</span>,</span>
+<span id="cb18-174"><a href="#cb18-174" aria-label="154"></a>    <span class="at">mid =</span> <span class="st">"#F7F7F7"</span>,</span>
+<span id="cb18-175"><a href="#cb18-175" aria-label="155"></a>    <span class="at">high =</span> <span class="st">"#2166AC"</span>,</span>
+<span id="cb18-176"><a href="#cb18-176" aria-label="156"></a>    <span class="at">midpoint =</span> <span class="fl">0.5</span>,</span>
+<span id="cb18-177"><a href="#cb18-177" aria-label="157"></a>    <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb18-178"><a href="#cb18-178" aria-label="158"></a>    <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_percent</span>(),</span>
+<span id="cb18-179"><a href="#cb18-179" aria-label="159"></a>    <span class="at">name =</span> <span class="st">"Democratic</span><span class="sc">\n</span><span class="st">Vote Share"</span>,</span>
+<span id="cb18-180"><a href="#cb18-180" aria-label="160"></a>    <span class="at">na.value =</span> <span class="st">"grey90"</span></span>
+<span id="cb18-181"><a href="#cb18-181" aria-label="161"></a>  ) <span class="sc">+</span></span>
+<span id="cb18-182"><a href="#cb18-182" aria-label="162"></a>  <span class="fu">coord_sf</span>(</span>
+<span id="cb18-183"><a href="#cb18-183" aria-label="163"></a>    <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">130</span>, <span class="sc">-</span><span class="dv">65</span>),</span>
+<span id="cb18-184"><a href="#cb18-184" aria-label="164"></a>    <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">24</span>, <span class="dv">50</span>),</span>
+<span id="cb18-185"><a href="#cb18-185" aria-label="165"></a>    <span class="at">expand =</span> <span class="cn">FALSE</span></span>
+<span id="cb18-186"><a href="#cb18-186" aria-label="166"></a>  ) <span class="sc">+</span></span>
+<span id="cb18-187"><a href="#cb18-187" aria-label="167"></a>  <span class="fu">labs</span>(</span>
+<span id="cb18-188"><a href="#cb18-188" aria-label="168"></a>    <span class="at">title =</span> <span class="st">"UFO Sightings and 2010 Voting Patterns"</span>,</span>
+<span id="cb18-189"><a href="#cb18-189" aria-label="169"></a>    <span class="at">subtitle =</span> <span class="st">"County-level US House election results"</span>,</span>
+<span id="cb18-190"><a href="#cb18-190" aria-label="170"></a>    <span class="at">caption =</span> <span class="st">"Red = higher Republican vote share | Blue = higher Democratic vote share"</span></span>
+<span id="cb18-191"><a href="#cb18-191" aria-label="171"></a>  ) <span class="sc">+</span></span>
+<span id="cb18-192"><a href="#cb18-192" aria-label="172"></a>  <span class="fu">theme_void</span>() <span class="sc">+</span></span>
+<span id="cb18-193"><a href="#cb18-193" aria-label="173"></a>  <span class="fu">theme</span>(</span>
+<span id="cb18-194"><a href="#cb18-194" aria-label="174"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="dv">16</span>),</span>
+<span id="cb18-195"><a href="#cb18-195" aria-label="175"></a>    <span class="at">plot.subtitle =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">11</span>),</span>
+<span id="cb18-196"><a href="#cb18-196" aria-label="176"></a>    <span class="at">legend.position =</span> <span class="st">"right"</span></span>
+<span id="cb18-197"><a href="#cb18-197" aria-label="177"></a>  )</span>
+<span id="cb18-198"><a href="#cb18-198" aria-label="178"></a><span class="in">```</span></span>
+<span id="cb18-199"><a href="#cb18-199" aria-label="179"></a></span>
+<span id="cb18-200"><a href="#cb18-200" aria-label="180"></a></span>
+<span id="cb18-203"><a href="#cb18-203" aria-label="181"></a><span class="in">```{r}</span></span>
+<span id="cb18-204"><a href="#cb18-204" aria-label="182"></a><span class="co"># Get the 2010 military bases</span></span>
+<span id="cb18-205"><a href="#cb18-205" aria-label="183"></a><span class="fu">download.file</span>(<span class="st">"https://www2.census.gov/geo/tiger/TIGER2010/MIL/tl_2010_us_mil.zip"</span>,</span>
+<span id="cb18-206"><a href="#cb18-206" aria-label="184"></a>              <span class="st">"mil.zip"</span>, <span class="at">mode =</span> <span class="st">"wb"</span>)</span>
+<span id="cb18-207"><a href="#cb18-207" aria-label="185"></a><span class="fu">unzip</span>(<span class="st">"mil.zip"</span>)</span>
+<span id="cb18-208"><a href="#cb18-208" aria-label="186"></a>bases <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"tl_2010_us_mil.shp"</span>)</span>
+<span id="cb18-209"><a href="#cb18-209" aria-label="187"></a></span>
+<span id="cb18-210"><a href="#cb18-210" aria-label="188"></a><span class="co"># Turn each base area into one point</span></span>
+<span id="cb18-211"><a href="#cb18-211" aria-label="189"></a><span class="fu">sf_use_s2</span>(<span class="cn">FALSE</span>)</span>
+<span id="cb18-212"><a href="#cb18-212" aria-label="190"></a>xy <span class="ot">&lt;-</span> <span class="fu">st_coordinates</span>(<span class="fu">st_centroid</span>(<span class="fu">st_geometry</span>(bases)))</span>
+<span id="cb18-213"><a href="#cb18-213" aria-label="191"></a>bases <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">longitude =</span> xy[, <span class="dv">1</span>], <span class="at">latitude =</span> xy[, <span class="dv">2</span>])</span>
+<span id="cb18-214"><a href="#cb18-214" aria-label="192"></a></span>
+<span id="cb18-215"><a href="#cb18-215" aria-label="193"></a><span class="co"># Map it into the UFO data set</span></span>
+<span id="cb18-216"><a href="#cb18-216" aria-label="194"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb18-217"><a href="#cb18-217" aria-label="195"></a>  <span class="fu">borders</span>(<span class="st">"state"</span>) <span class="sc">+</span></span>
+<span id="cb18-218"><a href="#cb18-218" aria-label="196"></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> ufo, <span class="fu">aes</span>(longitude, latitude), <span class="at">color =</span> <span class="st">"red"</span>, <span class="at">size =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
+<span id="cb18-219"><a href="#cb18-219" aria-label="197"></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> bases, <span class="fu">aes</span>(longitude, latitude), <span class="at">color =</span> <span class="st">"black"</span>) <span class="sc">+</span></span>
+<span id="cb18-220"><a href="#cb18-220" aria-label="198"></a>  <span class="fu">coord_quickmap</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">125</span>, <span class="sc">-</span><span class="dv">66</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">24</span>, <span class="dv">50</span>)) <span class="sc">+</span></span>
+<span id="cb18-221"><a href="#cb18-221" aria-label="199"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"UFO sightings (red) and military bases in 2010 (blue)"</span>) <span class="sc">+</span></span>
+<span id="cb18-222"><a href="#cb18-222" aria-label="200"></a>  <span class="fu">theme_void</span>()</span>
+<span id="cb18-223"><a href="#cb18-223" aria-label="201"></a><span class="in">```</span></span>
+<span id="cb18-224"><a href="#cb18-224" aria-label="202"></a></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
