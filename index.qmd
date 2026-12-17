@@ -1,5 +1,5 @@
 ---
-title: "UFO Sightings in the United States: A Data Story"
+title: "Report"
 execute:
   echo: false
   warning: false
@@ -7,8 +7,12 @@ execute:
   error: false
 fig-align: center
 ---
+**Video**
+{{< video https://youtu.be/ZCX0VhpBjQ0 >}}
 
-**Group 5 — Khue Le and Tala Khodre**  
+**Presentation**
+<iframe src="https://docs.google.com/presentation/d/e/2PACX-1vT1M-Dah1y_RqN83ZPF2GGWwKyE65FRhFR4JGjix6A3lfTdQ6CpMXi8fGSMWHXN9HWHBky0gF3KZ6AJ/pubembed?start=false&loop=false&delayms=3000" frameborder="0" width="100%" height="450" allowfullscreen="true"></iframe>
+
 
 ## At a glance
 
@@ -20,10 +24,10 @@ Our central question is: **How do reported UFO sightings relate to location, reg
 
 Our broad research question is: **How do reported UFO sightings relate to where people live, when observations occur, and characteristics of the reports?** In particular, we investigate:
 
-1. Which shapes are most often reported, and how long do reported encounters typically last?
-2. Do reported sightings vary by month, hour, and year?
+1. What's a typical UFO encounter; which shapes are most often reported, and how long do reported encounters typically last?
+2. Do reported sightings vary by month and by year?
 3. Where are reports concentrated geographically across the United States?
-4. What further questions emerge when sighting locations are compared with political geography and military facilities?
+4. How do UFO sightings relate to political affiliation by county and military bases?
 
 ## Data and approach
 
@@ -33,22 +37,20 @@ We used exploratory data analysis in R to create frequency charts, a duration di
 
 The figures below are reproduced from our **December 2, 2026 group presentation**. Numbers discussed in the text are approximate where read from the slides; exact figures should be checked against the original R output before submission.
 
-## 1. What do witnesses report seeing?
+## 1. What's a typical UFO encounter? 
 
 ![UFO Sightings Visualization](figures/Fig1.png)
 
 
-*Figure 1. The ten most frequently reported UFO shape categories (presentation slide 4).*
+*Figure 1.1 The ten most frequently reported UFO shape categories (presentation slide 4).*
 
 **“Light” is the most common description**, appearing in roughly 16,500 reports in the group's chart. Triangle and circle follow at lower frequencies. An important implication is that many sightings are described as points or sources of light, not necessarily as objects with clearly distinguishable physical shapes. That may reflect viewing distance, nighttime visibility, or the ambiguity of the experience, though the chart alone cannot tell us which explanation is correct.
 
-## 2. How long do encounters last?
-
 ![Duration of Reported UFO Encounters](figures/Fig2.png){width="85%"}
 
-*Figure 2. Distribution of reported encounter durations up to 600 seconds (presentation slide 5).*
+*Figure 1.2 Distribution of reported encounter duration up to 600 seconds (presentation slide 5).*
 
-Within the **0–600 second range shown**, reported encounters cluster at shorter durations. Noticeable spikes appear at approximately 60, 120, 300, and 600 seconds. These round-number peaks suggest that some witnesses may **estimate** elapsed time rather than measure it precisely. Because longer reports are outside the displayed range, the chart should not be interpreted as the full duration distribution.
+Within the **0–600 second range shown**, reported encounters cluster at shorter duration. Noticeable spikes appear at approximately 60, 120, 300, and 600 seconds. These round-number peaks suggest that some witnesses may **estimate** elapsed time rather than measure it precisely. Because longer reports are outside the displayed range, the chart should not be interpreted as the full duration distribution.
 
 ### Does typical duration differ by reported shape?
 
@@ -56,13 +58,13 @@ A separate individual EDA compared median durations for the ten frequently repor
 
 Medians are useful here because some reported durations are extremely large. These comparisons are descriptive: they do not demonstrate that the reported shape causes an encounter to last longer.
 
-## 3. When are sightings reported?
+## 2. When are sightings reported?
 
 ### Differences across the calendar year
 
 ![UFO Sightings by Month](figures/Fig3.png){width="85%"}
 
-*Figure 3. Reports by month (presentation slide 6).*
+*Figure 2.1 Reports by month (presentation slide 6).*
 
 The monthly chart shows **higher reporting in summer**, with a visible peak around **July**, and generally lower totals during winter. More people spending evenings outdoors, seasonal viewing conditions, and holiday activities are potential explanations, but we cannot test those explanations using monthly counts alone. These counts also do not account for differences in reporting activity between years.
 
@@ -70,60 +72,58 @@ The monthly chart shows **higher reporting in summer**, with a visible peak arou
 
 
 ![UFO Sightings by Hour](figures/Fig4.png){width="85%"}
-*Figure 4. Reports by hour of day (presentation slide 7).*
+*Figure 2.2. Reports by hour of day (presentation slide 7).*
 
 Reports rise sharply in the evening and peak around **9–10 p.m.** in the presentation chart. This pattern fits the prominence of “light” as a description: bright or unusual lights may be easier to notice against a dark sky. However, the dataset does not directly measure viewing opportunities, cloud cover, or how many people were outdoors at different hours, so this remains a plausible interpretation rather than a demonstrated cause.
 
-## 4. Where are sightings reported?
+## 3. Where are sightings reported?
 ![Top 10 States with UFO Reports](figures/Fig5.png){width="85%"}
+*Figure 3.1 Locations of reported sightings across the United States (presentation slide 8).*
 
 ![UFO Sightings Across the United States](figures/Fig6.png){width="85%"}
 
-*Figure 5. Locations of reported sightings across the United States (presentation slide 8).*
-
-*Figure 6. States with the largest numbers of reports (presentation slide 8).*
+*Figure 3.2 States with the largest numbers of reports (presentation slide 8).*
 
 The point map shows reports spread across much of the United States, including numerous concentrations around metropolitan regions. In the state-level ranking, **California has the largest count**, with other states such as Washington and Florida also prominent.
 
 These are **raw reporting counts, not rates per resident**. A state with more people has more potential observers, and highly populated areas may also have more opportunities for reports to be filed. A stronger follow-up would compare sightings per 100,000 residents using a clearly dated Census population dataset and consistent observation periods.
 
-## 5. How did reporting change over time?
+## 4. How do UFO sightings relate to political affiliation by county and military bases?
 
 ![Top 10 States with UFO Reports](figures/Fig5.png){width="85%"}
 
 
-*Figure 7. Annual report counts in the presentation (slide 11).*
+*Figure 4.1 Annual report counts in the presentation (slide 11).*
 
 The group's annual chart shows an overall rise in reporting through the 1990s and 2000s, reaching a prominent peak around **2013**. A steep decline appears near the final years shown. **This should not automatically be treated as a real decline in sightings:** the dataset's reporting coverage and completeness near its end must be checked before interpreting the drop. Changes in media attention, access to reporting websites, and public interest are other possible influences on submitted reports.
 
 ![A map of reported UFO sightings in 1996.](figures/ufo_1996.png)
 
-*Figure 8. Example of a year-specific map, showing reports in 1996 (presentation slide 12).*
+*Figure 4.2. Example of a year-specific map, showing reports in 1996 (presentation slide 12).*
 
 Mapping individual years, as illustrated by the 1996 map, offers another way to assess whether the **geographic footprint of reports** changes over time. To make meaningful comparisons, maps should use the same geographic boundaries, scale, and plotting approach across years.
 
-## 6. Exploring regional context
 
 ### Political patterns
 ![UFO Sightings and Political Voting Patterns](figures/Fig7.png){width="85%"}
 
 
-*Figure 9. Exploratory comparison of report locations with political voting patterns (presentation slide 9).*
+*Figure 4.3. Exploratory comparison of report locations with political voting patterns (presentation slide 9).*
 
 The political map places individual reports over a regional voting-pattern background. The overlay is useful for generating questions, but it **does not show the political beliefs of the people who filed UFO reports**. Report locations and regional voting patterns are separate geographic measures. Testing an association would require documentation of the election data, appropriate geographic aggregation, and controls for population and other confounding factors. It would also be important to avoid assuming that an area-level relationship holds for individuals.
 
 ### Military facilities
 ![UFO Sightings and Military Bases](figures/Fig8.png){width="85%"}
 
-*Figure 10. Exploratory overlay of report locations (black) and military facilities (red), according to the group's presentation (slide 10).*
+*Figure 4.4. Exploratory overlay of report locations (black) and military facilities (red), according to the group's presentation (slide 10).*
 
 Our second overlay raises the question of whether UFO reports cluster near military installations. The map illustrates possible proximity in some regions but **does not establish a relationship**. We would need reliable military-base locations, a defined distance threshold, and a comparison against what would be expected given population density and the distribution of settlements. A spatial overlap alone does not imply a military explanation for any reported sighting.
 
-## 7. How peer feedback shaped our questions
+##  How peer feedback shaped our questions
 
 Classmates encouraged us to look beyond basic report counts: consider U.S. Census information, compare metropolitan areas, examine population-density patterns, export higher-quality figures, and investigate trends around 2012. They also suggested considering religious demographics and developments in military or space technology. These suggestions clarify which additional datasets would be needed for a follow-up study. We do **not** present them as relationships established by the current UFO data.
 
-## 8. Key findings
+## Key findings
 
 Taken together, the group's exploratory analysis suggests four main observations:
 
@@ -133,9 +133,8 @@ Taken together, the group's exploratory analysis suggests four main observations
 4. **Reports change over the years,** although data coverage and changes in reporting behavior complicate interpretation of those trends.
 
 These are patterns in **human reports**, not evidence about the physical origins of unidentified phenomena.
-This is the video for our presentation: {{< video https://youtu.be/ZCX0VhpBjQ0 >}}
 
-## 9. Limitations and next steps
+##  Limitations and next steps
 
 The primary source is a voluntary, self-reported database. Observation dates, durations, classifications, and locations can be missing, estimated, or inaccurate. People who notice and report unusual experiences may differ from those who do not. The figures also reflect different subsets and display ranges, so counts should not be compared between charts without checking the underlying filters.
 
@@ -148,5 +147,6 @@ The next stage of the project could improve the analysis by adding **Census popu
 - [National UFO Reporting Center](https://nuforc.org/)
 - [Group 5 project repository](https://github.com/mac-ds112-f26/ds112-project-group-5)
 - [Individual exploratory analyses](https://github.com/mac-ds112-f26/ds112-project-group-5/tree/main/eda) — contains the R code used in exploratory work.
+
 
 
