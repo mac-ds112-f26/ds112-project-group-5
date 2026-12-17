@@ -1,8 +1,5 @@
----
-title: "UFO (Unidentified Flying Objects) analysis in the United States"
----
 
-Your proposal go here.
+
 # Title
 UFO (Unidentified Flying Objects) analysis in the United States
 
