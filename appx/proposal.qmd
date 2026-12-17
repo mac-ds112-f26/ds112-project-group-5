@@ -1,14 +1,20 @@
 
+# Project Proposal
 
-# Title
-UFO (Unidentified Flying Objects) analysis in the United States
+UFO (Unidentified Flying Objects) Analysis in the United States
 
+## Group Member Names
 
-### Group member names:
--Tala Khodre 
--Khue Le
-### Short description:
-This project aims to understand how UFO sightings are related to some other variables such as location, demographics of the region, age of witnesses, political beliefs, and such.
+- Tala Khodre
+- Khue Le
+
+## Short Description
+
+This project aims to understand how UFO sightings are related
+to other variables, such as geographic location, regional
+demographics, witness age, and political beliefs.
+
+## Possible Research Questions
 
 ### Possible Research Questions:
 - Is there a political/religious belief that witnesses of UFO tend to share, and if so, what is it?
